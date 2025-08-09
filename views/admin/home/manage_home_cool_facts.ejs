@@ -1,0 +1,97 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Update Home Cool Facts</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_home_cool_facts" method="post">
+            <div class="container ">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="">Without Color Name</label>
+                        <input type="text" name="cool_facts_heading1" class="form-control" value="<%=cools[0].cool_facts_heading1%>">
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <label for="">With Color Name</label>
+                        <input type="text" name="cool_facts_heading2" class="form-control" value="<%=cools[0].cool_facts_heading2%>">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="">Sub Slider Icon Class Name</label>
+                        <textarea type="text" name="cool_facts_description" rows="1" class="form-control"><%=cools[0].cool_facts_description%></textarea>
+                    </div>
+                    <div class="col-md-12 text-center mb-5">
+                        <button class="btn bg-primary">Update</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+<br><br>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Manage Home Cool Facts</h1>
+        </div>
+    </div>
+</div>
+
+<form action="/admin/manage_home_cool_facts" method="post">
+    <div class="container ">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="">Cool Facts Heading</label>
+                <input type="text" name="cool_facts_heading" class="form-control">
+            </div>
+            
+            <div class="col-md-4">
+                <label for="">Cool Facts Count</label>
+                <input type="text" name="cool_facts_count" class="form-control">
+            </div>
+            <div class="col-md-4">
+                <label for="">Cool Facts Icon Class</label>
+                <input type="text" name="cool_facts_icon_class" class="form-control">
+            </div>
+            <div class="col-md-12 text-center mb-5">
+                <button class="btn bg-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</form>
+<br><br>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table table-bordered table-hover table-stripred">
+                <tr>
+                    <th>Action</th>
+                    <th>Cool Facts Heading</th>
+                    <th>Cool Facts Count</th>
+                    <th>Cool Facts Icon Class</th>
+                </tr>
+                <%for(var i=0;i<facts.length;i++){%>
+                    <tr>
+                        <td>
+                            <a href="/admin/edit_home_cool_facts/<%=facts[i].home_cool_facts_id%>">
+                                <button class="btn btn-primary btn-sm  m-0 bg-primary"><i class="fa fa-edit"></i></button>
+                            </a>
+                            <a href="/admin/delete_home_cool_facts/<%=facts[i].home_cool_facts_id%>">
+                                <button class="btn btn-primary btn-sm  m-0 bg-danger" onclick="return confirm('Are You Sure?')"><i class="fa fa-trash"></i></button>
+                            </a>
+                        </td>
+                        <td><%=facts[i].cool_facts_heading%></td>
+                        <td><%=facts[i].cool_facts_count%></td>
+                        <td><%=facts[i].cool_facts_icon_class%></td>
+                    </tr>
+                <%}%>
+            </table>
+        </div>
+    </div>
+</div>
+
+        <%-include("../footer.ejs")%>

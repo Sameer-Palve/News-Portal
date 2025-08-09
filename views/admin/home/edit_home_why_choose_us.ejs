@@ -1,0 +1,34 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Update Home Why Choose Us</h1>
+        </div>
+    </div>
+</div>
+
+<form action="/admin/edit_home_why_choose_us" method="post">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <label for="">Why Choose Us Heading</label>
+                <input type="hidden" name="home_why_choose_us_id" class="form-control" value="<%=choose[0].home_why_choose_us_id%>">
+                <input type="text" name="why_choose_heading" class="form-control" value="<%=choose[0].why_choose_heading%>">
+            </div>
+            
+            <div class="col-md-6">
+                <label for="">Why Choose Us Icon Class</label>
+                <input type="text" name="why_choose_class" class="form-control" value="<%=choose[0].why_choose_class%>">
+            </div>
+            <div class="col-md-12">
+                <label for="">Why Choose Us Description</label>
+                <textarea type="text" rows="1" name="why_choose_description" class="form-control"><%=choose[0].why_choose_description%></textarea>
+            </div>
+            <div class="col-md-12 text-center mb-5">
+                <button class="btn bg-primary">Update</button>
+            </div>
+        </div>
+    </div>
+</form>
+<%-include("../footer.ejs")%>

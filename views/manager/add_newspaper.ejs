@@ -1,0 +1,80 @@
+<%-include("./navbar.ejs")%>
+<%-include("./header.ejs")%>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Add Newspaper</h1>
+        </div>
+    </div>
+</div>
+
+<form action="/manager/save_newspaper" method="post" >
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <label for="">Newspaper Name</label>
+                <input type="text" name="newspaper_name"  class="form-control">
+            </div>
+            <div class="col-md-6">
+                <label for="">Newspaper Count</label>
+                <input type="text" name="newspaper_count"  class="form-control">
+            </div>
+            <div class="col-md-6">
+                <label for="">Newspaper Edition</label>
+                <input type="text" name="newspaper_edition"  class="form-control">
+            </div>
+            <div class="col-md-6">
+                <label for="">Newspaper Publisher</label>
+                <input type="text" name="newspaper_publisher"  class="form-control">
+            </div>
+            <div class="col-md-12 text-center">
+               <button class="btn ">Submit</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1> Newspaper List</h1>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row">
+ 
+<table class="table table-bordered text-center mt-3">
+    <thead>
+        <tr>
+            <th>Action</th>
+            <th>S.N.</th>
+            <th>Name</th>
+            <th>Count</th>
+            <th>Edition</th>
+            <th>Publisher</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% for(var i=0;i<newspaper_list.length;i++) { %>
+                <tr>
+                    <td style="width: 3%; white-space: nowrap;">
+                            
+                        <a href="/manager/edit_newspaper/<%=newspaper_list[i].newspaper_id%>"><button class="bg-info"><i class="fa fa-edit text-white"></i></button></a>
+                        <a href="/manager/delete_newspaper/<%=newspaper_list[i].newspaper_id%>" onclick="return confirm('ARE YOU SURE...?')"> <button class="bg-danger"><i class="fa fa-trash text-white"></i></button></a>
+    
+                    </td>
+                    <td><%=i+1%></td>
+                    <td><%=newspaper_list[i].newspaper_name%></td>
+                    <td><%=newspaper_list[i].newspaper_count%></td>
+                    <td><%=newspaper_list[i].newspaper_edition%></td>
+                    <td><%=newspaper_list[i].newspaper_publisher%></td>
+                </tr>
+       <% } %>
+    </tbody>
+</table>
+
+       
+</div>
+</div>
+<%-include("./footer.ejs")%>

@@ -1,0 +1,52 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Edit BLog Posts</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_blog_post" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+
+                <input type="hidden" name="blog_post_id" value="<%=blog_post_list[0].blog_post_id%>">
+                        <div class="col-md-6">
+                            <label for="">Title</label>
+                            <input type="text" name="blog_post_title" class="form-control" value="<%=blog_post_list[0].blog_post_title%>"   >
+                        </div>
+                        <div class="col-md-6">
+                            <label for="">Discription</label>
+                            <input type="text" name="blog_post_disc" class="form-control" value="<%=blog_post_list[0].blog_post_disc%>"  >
+                        </div>
+                        
+                        
+                        <div class="col-md-6">
+                            <label for="">Button Text</label>
+                            <input type="text" name="button_text" class="form-control" value="<%=blog_post_list[0].button_text%>"  >
+                        </div>
+                        <div class="col-md-6">
+                            <label for="">Button URL</label>
+                            <input type="text" name="button_url" class="form-control" value="<%=blog_post_list[0].button_url%>"  >
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="">Image</label>
+                            <input type="file" name="blog_post_image" class="form-control" value="<%=blog_post_list[0].blog_post_image%>"  required >
+                        </div>
+                        <div class="col-md-4 mt-3 ">
+                            <img src="/uploads/admin/blog/blog_post/<%=blog_post_list[0].blog_post_image%>" alt="" style="height: 100px; width: 100px;">
+                            <p>Current Image</p>
+                        </div>
+
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Update</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+<%-include("../footer.ejs")%>

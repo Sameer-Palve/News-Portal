@@ -1,0 +1,128 @@
+<%- include('../navbar.ejs') %>
+<%- include('./profilenav.ejs') %>
+
+<style>
+
+.main-content {
+    margin: auto;
+    max-width: 1800px;
+    background-color: lavender;
+}
+.profile-header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* Image Styling */
+.profile-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin-top: 0.5rem;
+}
+
+.img-fluid.profile-image {
+    max-width: 40%;
+}
+
+/* List Styling */
+.list-unstyled {
+    padding: 0;
+    list-style: none;
+}
+
+.list-unstyled li {
+    padding: 5px 0;
+}
+
+.list-unstyled li i {
+    margin-right: 10px;
+    color: #6a11cb;
+}
+
+
+
+</style>
+
+<div class="container-fluid p-0">
+    <div class="main-content p-0">
+        <main role="main p-0">
+            <div class="vishal text-center rounded">
+                <h1>Driver Details</h1>
+            </div>
+            <div class="card p-0 m-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4>Name: <%= driver_info[0].driver_name %></h4>
+                    </div>
+                    <ul class="list-unstyled">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <li><i class="fas fa-phone"></i> +91 <%= driver_info[0].driver_mobile %></li>
+                                <li><i class="fas fa-envelope"></i> <%= driver_info[0].driver_email %></li>
+                                <li><i class="fas fa-map-marker-alt"></i> <%= driver_info[0].city %></li>
+                            </div>
+                            <div class="col-md-6">
+                                <li>
+                                    <div class="d-flex">
+                                        <div style="white-space: nowrap;">
+                                            <strong> Driver Image:</strong>
+                                        </div>
+                                        <div>
+                                            <img src="/uploads/<%= driver_info[0].driver_image %>" alt="Driver Image" class="img-fluid profile-image">
+                                        </div>
+                                    </div>
+                                </li>
+                                <li><strong> State:</strong> <%= driver_info[0].state %></li>
+                                <li><strong>Address: </strong><%= driver_info[0].address %></li>
+                                <li><strong>Zip Code:</strong> <%= driver_info[0].zipcode %></li>
+                                <li><strong>Date Of Birth:</strong> <%= driver_info[0].driver_dob %></li>
+                                <li><strong>Gender: </strong><%= driver_info[0].driver_gender %></li>
+                            </div>
+                        </div>
+                    </ul>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">KYC Details</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-phone"></i> +91 <%= driver_info[0].driver_mobile %></li>
+                                <li><i class="fas fa-envelope"></i> <%= driver_info[0].driver_email %></li>
+                                <li><strong> Vehicle Number:</strong> <%= driver_info[0].driver_bikeNo %></li>
+                                <li><strong>Licence Number  :</strong> <%= driver_info[0].driver_licenceNo %></li>
+                                <li><strong>Vehicle Type  :</strong> <%= driver_info[0].vehicle_type %></li>
+                                <li><strong>Driver Vehicle  :</strong> <%= driver_info[0].driver_vehicle %></li>
+                                <li><strong>ID Type  :</strong> <%= driver_info[0].idtype %></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div style="white-space: nowrap;">
+                                        <strong> ID Proof:</strong>
+                                    </div>
+                                    <div>
+                                        <img src="/uploads/<%= driver_info[0].idproof %>" alt="ID Proof" class="img-fluid profile-image">
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <button class="btn btn-primary vishal" onclick="location.pathname='/driver_kyc'">Edit Profile</button>
+            </div>
+        </main>
+    </div>
+</div>
+
+<%- include('./profilefot.ejs') %>
+<%- include('../footer.ejs') %>

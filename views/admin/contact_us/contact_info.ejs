@@ -1,0 +1,47 @@
+<%-include("../navbar.ejs")%>
+<%-include("../header.ejs")%>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Manage Contact information</h1>
+        </div>
+    </div>
+</div>
+
+<form action="/admin/update_contact_info" method="post" enctype="multipart/form-data">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="">Title</label>
+                <input type="text" name="title" class="form-control" value="<%= contact_info[0].title %>">
+            </div>
+            <div class="col-md-4">
+                <label for="">Description</label>
+                <input type="text" name="disc" class="form-control" value="<%= contact_info[0].disc %>">
+            </div>
+            <div class="col-md-4">
+                <label for="">Timing</label>
+                <input type="text" name="timing" class="form-control" value="<%= contact_info[0].timing %>">
+            </div>
+            <div class="col-md-4">
+                <label for="">Address</label>
+                <input type="text" name="address" class="form-control" value="<%= contact_info[0].address %>">
+            </div>
+            <div class="col-md-4">
+                <label for="">Email</label>
+                <input type="text" name="email" class="form-control" value="<%= contact_info[0].email %>">
+            </div>
+            <div class="col-md-4">
+                <label for="">Contact Number</label>
+                <input type="text" name="phone" class="form-control" value="<%= contact_info[0].phone %>">
+            </div>
+
+            <div class="col-md-12 text-center mb-5">
+                <button class="btn">Update</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<%-include("../footer.ejs")%>

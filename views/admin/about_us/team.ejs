@@ -1,0 +1,82 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Manage Team</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/save_team" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+
+                
+                        <div class="col-md-6">
+                            <label for="">Person Name</label>
+                            <input type="text" name="person_name" class="form-control"  >
+                        </div>
+                        <div class="col-md-6">
+                            <label for="">Person Role</label>
+                            <input type="text" name="person_role" class="form-control"  >
+                        </div>
+                        <div class="col-md-6">
+                            <label for="">Person Image</label>
+                            <input type="file" name="person_image" class="form-control"  required >
+                        </div>
+
+                   
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Save</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Team List</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-3">
+            <div class="row">
+                <table class="table table-bordered text-center ">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>S.N.</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Image</th>
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% for(var i=0;i<team_list.length;i++) { %>
+                                <tr>
+                                    <td style="width: 3%; white-space: nowrap;">
+                                    
+                                        <a href="/admin/edit_team/<%=team_list[i].team_id%>"><button class="bg-info"><i class="fa fa-edit text-white"></i></button></a>
+                                        <a href="/admin/delete_team/<%=team_list[i].team_id%>" onclick="return confirm('ARE YOU SURE...?')"> <button class="bg-danger"><i class="fa fa-trash text-white"></i></button></a>
+                    
+                                    </td>
+                                    <td><%=i+1%></td>
+                                    <td><%=team_list[i].person_name%></td>
+                                    <td><%=team_list[i].person_role%></td>
+                                    <td><img src="/uploads/admin/about_us/team/<%=team_list[i].person_image%>" alt="" style="width: 100px; height: 100px; border-radius: 50%;"></td>
+                                  
+                                </tr>
+                       <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <%-include("../footer.ejs")%>

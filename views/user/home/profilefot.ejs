@@ -1,0 +1,21 @@
+</div>
+</div>
+</div> 
+<script>
+        // Ensure jQuery is loaded before attempting to use $
+        jQuery(document).ready(function($) {
+        console.log('Document is ready');
+
+        // Verify DataTables is loaded
+        if (typeof $.fn.DataTable !== 'undefined') {
+            console.log('DataTables is loaded');
+            // Initialize DataTable
+            $('#DataTables_Table').DataTable();
+            console.log('DataTable initialized');
+        } else {
+            console.error('DataTables is not loaded');
+        }
+    });
+</script>
+</body>
+</html>

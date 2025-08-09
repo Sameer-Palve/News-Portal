@@ -1,0 +1,92 @@
+<%- include('Navbar.ejs') %>
+
+<style>
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #555;
+    }
+    .form-control.input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        transition: box-shadow 0.1s;
+    }
+    .form-control.input:focus {
+        outline: none;
+        box-shadow: 0 0 10px rgba(183, 0, 255, 0.5);
+        border-color: rgba(183, 0, 255, 0.8);
+    }
+    .btn-outline-primary {
+        padding: 10px 20px;
+        border: 2px solid #007bff;
+        border-radius: 5px;
+        background-color: transparent;
+        color: #007bff;
+        transition: background-color 0.3s, color 0.3s;
+    }
+    .btn-outline-primary:hover {
+        background-color: #007bff;
+        color: #fff;
+    }
+    .text-center {
+        text-align: center;
+    }
+</style>
+
+<form action="/save_managerForm" method="post" enctype="multipart/form-data">
+    <div class="container">
+        <div class="text-center">
+            <h1 class="vishal">Manager Registration</h1>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label for="manager_name_1">Manager Name</label>
+                <input type="text" id="manager_name_1" required name="manager_name" class="form-control input">
+            </div>
+            <div class="col-md-4 form-group">
+                <label for="manager_mobile_1">Manager Mobile</label>
+                <input type="text" id="manager_mobile_1" required name="manager_mobile" class="form-control input">
+            </div>
+            <div class="col-md-4 form-group">
+                <label for="manager_email">Manager Email</label>
+                <input type="email" id="manager_email" required name="manager_email" class="form-control input">
+            </div>
+            <div class="col-md-4 form-group mt-3">
+                <label for="manager_password">Manager Password</label>
+                <input type="password" id="manager_password" required name="manager_password" class="form-control input">
+            </div>
+            <div class="col-md-4 form-group mt-3">
+                <label for="manager_image">Manager Profile Pic</label>
+                <input type="file" id="manager_image" required name="manager_image" class="form-control input">
+            </div>
+            <div class="col-md-4 form-group mt-3">
+                <label for="manager_desc">Manager Description</label>
+                <input type="text" id="manager_desc" required name="manager_desc" class="form-control input">
+            </div>
+            <div class="col-md-12 mt-4 text-center">
+                <button class="btn btn-outline-primary vishal" id="saveButton">Register</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.getElementById('saveButton').addEventListener('click', function(event) {
+        event.preventDefault();
+        Swal.fire({
+            title: 'Successfully Registered',
+            text: 'We Will Catch You!',
+            icon: 'success'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.querySelector('form').submit();
+            }
+        });
+    });
+</script>
+
+<%- include('Footer.ejs') %>

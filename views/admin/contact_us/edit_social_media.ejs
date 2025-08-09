@@ -1,0 +1,32 @@
+<%-include("../navbar.ejs")%>
+<%-include("../header.ejs")%>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Manage Social Media Links</h1>
+        </div>
+    </div>
+</div>
+
+<form action="/admin/update_social_media" method="post" >
+    <div class="container ">
+        <div class="row">
+            <input type="hidden" name="social_media_id" value="<%=social_media_info[0].social_media_id%>">
+            <div class="col-md-6">
+                <label for="">Icon</label>
+                <input type="text" name="icon" class="form-control" value="<%=social_media_info[0].icon%>" >
+            </div>
+            <div class="col-md-6">
+                <label for="">URL</label>
+                <input type="url" name="url" class="form-control"value="<%=social_media_info[0].url%>"  >
+            </div>
+
+            <div class="col-md-12 text-center mb-5  ">
+                <button class="btn ">Update</button>
+             </div>
+        </div>
+    </div>
+</form>
+
+<%-include("../footer.ejs")%>

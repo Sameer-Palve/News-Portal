@@ -1,0 +1,131 @@
+<%-include('../Navbar.ejs')%>
+    <% for(i=0 ; i<slider_info.length;i++)  { %>
+    <div
+      class="container-fluid contact_main mb-5 position-relative"
+      style="z-index: 55555 ; 
+      background-image: url('/uploads/admin/contact_us/<%=slider_info[i].slider_image%>');"
+    >
+      <div class="row">
+        <div class="col-md-12">
+          <h1><%=slider_info[i].slider_title%></h1>
+        </div>
+      </div>
+    </div>
+   <% } %>
+    <!-- main form -->
+    <div class="container">
+      <span class="big-circle"></span>
+      <img src="img/shape.png" class="square" alt="" />
+      <div class="form">
+        <% for(i=0 ; i<contact_info.length;i++) { %>
+        <div class="contact-info">
+          <h3 class="title"><%=contact_info[i].title%></h3>
+          <p class="text">
+            <%=contact_info[i].disc%>
+          </p>
+
+          <div class="info">
+            <div class="information">
+              <i class="fas fa-map-marker-alt"></i> &nbsp; &nbsp;
+
+              <p class="mt-3"><%=contact_info[i].address%></p>
+            </div>
+            <div class="information">
+              <i class="fas fa-envelope"></i> &nbsp; &nbsp;
+              <p class="mt-3"><%=contact_info[i].email%></p>
+            </div>
+            <div class="information">
+              <i class="fas fa-phone"></i>&nbsp;&nbsp;
+              <p class="mt-3"><%=contact_info[i].phone%></p>
+            </div>
+          </div>
+       <% } %>
+
+          <div class="social-media">
+            <p>Connect with us :</p>
+            <div class="social-icons">
+              <% for(i=0 ; i<social_media_list.length;i++) { %>
+              <a
+                href="<%=social_media_list[i].url%>"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="<%=social_media_list[i].icon%>"></i>
+              </a>
+              <% } %>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <span class="circle one"></span>
+          <span class="circle two"></span>
+
+          <form action="/save_inquiry" method="post">
+            <h3 class="title">Contact us</h3>
+            <div class="input-container">
+              <input type="text" name="name" class="input" />
+              <label for="">Username</label>
+              <span>Username</span>
+            </div>
+            <div class="input-container">
+              <input type="email" name="email" class="input" />
+              <label for="">Email</label>
+              <span>Email</span>
+            </div>
+            <div class="input-container">
+              <input type="text" name="phone" class="input" />
+              <label for="">Phone</label>
+              <span>Phone</span>
+            </div>
+            <div class="input-container textarea">
+              <textarea name="message" class="input"></textarea>
+              <label for="">Message</label>
+              <span>Message</span>
+            </div>
+            <!-- <input type="submit" value="Send" class="btn btn-secondary" /> -->
+            <button class="button">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-12 p-0 mb-5">
+          <% for(i=0 ; i<contact_map_list.length;i++)  { %>
+          <iframe
+            src="<%=contact_map_list[i].location%>"
+            width="100%"
+            height="450"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="w-100 mt-5"
+          ></iframe>
+         <% } %>
+        </div>
+      </div>
+    </div>
+    <script>
+      const inputs = document.querySelectorAll(".input");
+
+      function focusFunc() {
+        let parent = this.parentNode;
+        parent.classList.add("focus");
+      }
+
+      function blurFunc() {
+        let parent = this.parentNode;
+        if (this.value == "") {
+          parent.classList.remove("focus");
+        }
+      }
+
+      inputs.forEach((input) => {
+        input.addEventListener("focus", focusFunc);
+        input.addEventListener("blur", blurFunc);
+      });
+    </script>
+<%-include('../Footer.ejs')%>

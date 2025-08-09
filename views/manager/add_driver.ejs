@@ -1,0 +1,93 @@
+<%- include("./navbar.ejs") %>
+<%- include("./header.ejs") %>
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.css">
+
+<!-- jQuery -->
+<script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.5.1.js"></script>
+
+<!-- DataTables JS -->
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.js"></script>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Add Driver</h1>
+        </div>
+    </div>
+</div>
+
+<form action="/manager/add_driver" method="post">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <label for="driver_name">Driver Name</label>
+                <input type="text" name="driver_name" id="driver_name" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label for="driver_mobile">Driver Mobile</label>
+                <input type="text" name="driver_mobile" id="driver_mobile" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label for="driver_email">Driver Email</label>
+                <input type="email" name="driver_email" id="driver_email" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label for="driver_bikeNo">Driver Vehicle No</label>
+                <input type="text" name="driver_bikeNo" id="driver_bikeNo" class="form-control" required>
+            </div>
+            <div class="col-md-12 text-center">
+                <button class="btn btn-primary">Submit</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Drivers List</h1>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row">
+        <table class="table dt_example table-bordered table-hover table-striped w-100 dataTable " id="DataTables_Table">
+            <thead>
+                <tr class="w-100">
+                    <th>Action</th>
+                    <th>S.N.</th>
+                    <th>Name</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th>Vehicle No</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% for(var i = 0; i < drivers.length; i++) { %>
+                <tr>
+                    <td>
+                        <a href="/manager/delete_driver/<%= drivers[i].driver_id %>" onclick="return confirm('Are you sure you want to delete this driver?');">
+                            <button class="btn btn-danger bg-danger btn-sm m-0"><i class="fa fa-trash"></i></button>
+                        </a>
+                    </td>
+                    <td><%= i + 1 %></td>
+                    <td><%= drivers[i].driver_name %></td>
+                    <td><%= drivers[i].driver_mobile %></td>
+                    <td><%= drivers[i].driver_email %></td>
+                    <td><%= drivers[i].driver_bikeNo %></td>
+                </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<%- include("./footer.ejs") %>
+
+<script>
+$(document).ready(function() {
+    $('#DataTables_Table').DataTable();
+});
+</script>

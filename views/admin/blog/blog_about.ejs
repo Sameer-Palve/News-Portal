@@ -1,0 +1,34 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Manage <span style="color: #ffac26 ;">Blog About</span>  </h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_blog_about" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="">Title</label>
+                        <input type="text" name="about_title" class="form-control"
+                            value="<%=blog_about_info[0].about_title%>">
+                    </div>
+                    <div class="col-md-8">
+                        <label for="">Discription</label>
+                        <input type="text" name="about_disc" class="form-control"
+                            value="<%=blog_about_info[0].about_disc%>">
+                    </div>
+
+
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Update</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <%-include("../footer.ejs")%>

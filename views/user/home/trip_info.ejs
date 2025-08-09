@@ -1,0 +1,120 @@
+<%- include('../navbar.ejs') %>
+    <%- include('./profilenav.ejs') %>
+        <div class="container mt-4">
+            <div class="row">
+                <style>
+                    .trip_infoc_card {
+                        border-left: 5px solid #67479c;
+                        height: 100%;
+                    }
+                    .form-label {
+                        font-weight: bold;
+                    }
+                    .card-equal-height {
+                        display: flex;
+                        flex-direction: column;
+                    }
+                    .card-equal-height .card-body {
+                        flex-grow: 1;
+                    }
+                    .trip_details p {
+                        line-height: 3;
+                        font-size: 18px;
+                    }
+                </style>
+                <!-- Trip Details Card -->
+                <div class="col-md-6 mb-4">
+                    <div class="card trip_infoc_card card-equal-height shadow-sm pb-5">
+                        <div class="card-body">
+                            <h5 class="card-title p-2 text-white vishal">Trip Details</h5>
+                            <div class="row trip_details">
+                                <div class="col-6">
+                                    <p><strong>Newspaper Name:</strong>
+                                        <%= trips[0].newspaper_name %>
+                                    </p>
+                                    <p><strong>Route:</strong>
+                                        <%= trips[0].start_location %> <i class="fas fa-arrow-right"></i>
+                                            <%= trips[0].end_location %>
+                                    </p>
+                                    <p><strong>Date:</strong>
+                                        <%= trips[0].date.toISOString().slice(0,10).split('-').reverse().join('-') %>
+                                    </p>
+                                    <p><strong>Kilometers:</strong>
+                                        <%= trips[0].kilometers %>
+                                    </p>
+                                </div>
+                                <div class="col-6">
+                                    <p><strong>Driver Name:</strong>
+                                        <%= trips[0].driver_name %>
+                                    </p>
+                                    <p><strong>Vehicle No:</strong>
+                                        <%= trips[0].bike_no %>
+                                    </p>
+                                    <p><strong>Newspaper Count:</strong>
+                                        <%= trips[0].newspaper_count %>
+                                    </p>
+                                    <p><strong>Driving Expense:</strong>
+                                        <%= trips[0].driving_expense %>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add Expense Card -->
+                <div class="col-md-6 mb-4">
+                    <div class="card trip_infoc_card card-equal-height shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title vishal text-white p-2 m-0">Add Expense</h5>
+                            <form action="/add_expense" method="post" enctype="multipart/form-data" class="m-0 pt-1 pl-3 pr-3">
+                                <div class="row">
+                                    <div class="col-md-12 m-0 p-1 mb-2">
+                                        <label for="expense_for" class="form-label">Expense For</label>
+                                        <input type="hidden" name="newspaper_trip_id" value="<%= trips[0].newspaper_trip_id %>">
+                                        <input type="hidden" name="newspaper_id" value="<%= trips[0].newspaper_id %>">
+                                        <textarea name="expense_for" rows="1" class="form-control"
+                                            id="expense_for" required></textarea>
+                                    </div>
+                                    <div class="col-md-6 m-0 p-1 mb-2">
+                                        <label for="expense_for" class="form-label">Expense Image</label>
+                                        <input type="file" name="expense_image" rows="1" class="form-control"
+                                            id="expense_for">
+                                    </div>
+                                    <div class="col-md-6 p-1 m-0 mb-2">
+                                        <label for="expense_amount" class="form-label">Expense Amount</label>
+                                        <input type="text" name="expense_amount" class="form-control"
+                                            id="expense_amount" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="billable_type" class="form-label">Billable Type</label>
+                                        <select name="billable_type" id="billable_type" class="form-control" required>
+                                            <option value="" selected disabled>Choose Now</option>
+                                            <option value="Billable">Billable</option>
+                                            <option value="Non Billable">Non Billable</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Please select a billable type.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6 p-1 m-0 mb-2">
+                                        <label for="priority" class="form-label">Priority</label>
+                                        <select name="priority" id="priority" class="form-control" required>
+                                            <option value="" selected disabled>Choose Now</option>
+                                            <option value="High">High</option>
+                                            <option value="Medium">Medium</option>
+                                            <option value="Low">Low</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12 text-center">
+                                        <button class="btn vishal m-0 p-2">Save Expense</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <%- include('./profilefot.ejs') %>
+            <%- include('../footer.ejs') %>

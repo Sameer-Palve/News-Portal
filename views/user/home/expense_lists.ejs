@@ -1,0 +1,43 @@
+<%- include('../navbar.ejs') %>
+<%- include('./profilenav.ejs') %>
+<table id="DataTables_Table" class="table table-hover table-striped table-bordered dataTable">
+    <thead>
+        <tr>
+            <th>Sr No</th>
+            <th>Driver Name</th>
+            <th>Newspaper Name</th>
+            <th>Start Location To End Location</th>
+            <th>Expense For</th>
+            <th>Expense Amount</th>
+            <th>Expense Date And Time</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <% for (var i = 0; i < expenses.length; i++) { %>
+            <tr>
+                <td><%= i + 1 %></td>
+                <td><%= expenses[i].driver_name %></td>
+                <td><%= expenses[i].newspaper_name %></td>
+                <td><%= expenses[i].start_location %> - <%= expenses[i].end_location %></td>
+                <td>&#8377; <%= expenses[i].expense_amount %></td>
+                <td><%= expenses[i].expense_for %></td>
+                <td>
+                    <%
+                    var parsts=expenses[i].expense_date.split('T')
+                    var datepart=parsts[0];
+                    var timepart=parsts[1];
+                    const timeParts = timepart.split(':');
+                    %>
+                    <%=datepart%> <%=timeParts[0]%>:<%=timeParts[1]%>
+                </td>
+                <td onclick="location.href='/print_expense/<%=expenses[i].driving_expense_id%>'">
+                    <i class="fa fa-print vishal p-2 rounded-pill" ></i>
+                </td>
+                        
+            </tr>
+        <% } %>
+    </tbody>
+</table>
+<%- include('./profilefot.ejs') %>  
+<%- include('../footer.ejs') %>

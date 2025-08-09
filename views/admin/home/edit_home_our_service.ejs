@@ -1,0 +1,36 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+    
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Update Home Our Services</h1>
+        </div>
+    </div>
+</div>
+
+    <form action="/admin/update_home_our_service" method="post">
+    <div class="container ">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="">Our Sevices Heading</label>
+                <input type="hidden" name="home_our_service_id" value="<%=services[0].home_our_service_id%>">
+                <input type="text" name="our_services_heading" class="form-control" value="<%=services[0].our_services_heading%>">
+            </div>
+            
+            <div class="col-md-4">
+                <label for="">Our Sevices Sub Heading</label>
+                <input type="text" name="our_services_sub_heading" class="form-control"  value="<%=services[0].our_services_sub_heading%>">
+            </div>
+            <div class="col-md-4">
+                <label for="">Our Sevices Icon Class</label>
+                <input type="text" name="our_services_icon_class" class="form-control"  value="<%=services[0].our_services_icon_class%>">
+            </div>
+            <div class="col-md-12 text-center mb-5">
+                <button class="btn bg-primary">Update</button>
+            </div>
+        </div>
+    </div>
+</form>
+<%-include("../footer.ejs")%>

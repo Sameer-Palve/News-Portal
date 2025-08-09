@@ -1,0 +1,144 @@
+<!-- Navbar -->
+<%-include('../Navbar.ejs')%>
+
+<!-- Our Services -->
+<div class="container-fluid contact_main mb-5 position-relative" style="z-index: 55555;background-image: url('/uploads/admin/our_services/<%=slider[0].slider_image%>');">
+  <div class="row">
+    <div class="col-md-12">
+      <h1><%=slider[0].slider_title%></h1>
+    </div>
+  </div>
+</div>
+
+<!-- Animated Circles -->
+<div class="container-fluid" data-aos="fade-up">
+  <div class="row">
+    <div class="col-md-12 p-0">
+      <div class="wrapper">
+        <div class="round"></div>
+        <div class="round"></div>
+        <div class="round"></div>
+        <div class="round"></div>
+        <div class="round"></div>
+        <div class="round"></div>
+        <div class="round"></div>
+        <div class="round"></div>
+        <div class="round"></div>
+        <div class="round"></div>
+        <div class="round"></div>
+        <div class="round"></div>
+        <div class="round"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cards -->
+<div class="container-fluid position-relative">
+  <div class="row text-white">
+    <div class="col-md-12 text-center m-0 p-0">
+      <h1 class="vishal"><span style="color:whites;">We Provide this Services</span> <br /></h1>
+    </div>
+    
+  </div>
+</div>
+
+
+
+<div class="container">
+    <div class="row">
+      <%for(var i=0;i<service_card.length;i++){%>
+        <div class="col-md-3 mt-4 mb-4">
+          <div class="card landmarkcard rounded text-center">
+            <div class="card-body">
+              <h5 class="card-title" style="color: rgb(11, 8, 8)"><%=service_card[i].card_title%></h5>
+              <img src="/uploads/admin/our_services/cards/<%=service_card[i].card_image%>" class="img1 w-100" alt="">
+              <div>
+                <div class="container mt-5">
+                  <!-- Button trigger modal -->
+                  <button type="button" class="btn btn-primary vishal" style="color: black;" data-toggle="modal" data-target="#exampleModal<%=i%> ">
+                    Read more
+                  </button>
+  
+                  <!-- Modal -->
+                  <div class="modal fade" id="exampleModal<%=i%>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog text-center">
+                      <div class="modal-content">
+                        <div class="">
+                          <h2 class="header" class="exampleModalLabel" style="color: rgb(15, 14, 14)"><%=service_card[i].card_title%></h2>
+                        </div>
+                        <div class="modal-body">
+                          <div class="container">
+                            <div class="row">
+                              <!-- imformation  -->
+                              <div class="col-12">
+                                <div class="rounded text-center">
+                                  <div class="card-body">
+                                    <img src="/uploads/admin/our_services/cards/<%=service_card[i].card_image%>" style="width: 400px; height: 300px; text-align: left; margin-right: 20px;" alt="">
+                                  </div>
+                                </div>
+                                <div class="">
+                                  <h4 style="color:  #67479C;"><%=service_card[i].card_model_title%></h4>
+                                  <p style="color: black;"><span class="color-primary" style="color: rgb(28, 24, 24)"></span> <%=service_card[i].card_model_disc%></p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-dismiss="modal" style="color: black;">Close</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      <%}%>
+  
+        <!-- Repeat the card code for the other two cards -->
+  
+      </div>
+</div>
+
+<!-- Section 3 -->
+ <div class="container">
+
+<div class="row">
+  <div class="col-lg-6 col-sm-12">
+<div>
+      <h1 style="color:  #67479C;"><%=our_services_info[0].service_info_title1%></h1>
+      <span>_____________</span>
+      <span style="color: black; margin: 10px;" style="color: black;"><%=our_services_info[0].service_info_disc%></span>
+    </div>
+  </div>
+
+  <div class="col-lg-6 col-sm-12">
+    <div>
+      <h1 style="color:  #67479C;"><%=our_services_info[0].service_info_title2%></h1>
+      <img src="/uploads/admin/our_services/services_info/<%=our_services_info[0].service_info_image%>" class="mt-20 w-100" style="position: relative; margin-top: 30px; height: 300px; width: 100%; border-radius: 2%;" alt="">
+      <br><br><br><br>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Section 4 -->
+ <div class="container">
+
+<div class="row">
+<%for(var i=0;i<type_of_news.length;i++){%>
+  <div class="col-lg-4 col-sm-12">
+    <div style="border-right: 2px solid black;">
+      <h5 style="color:  #67479C;"><%=type_of_news[i].type_of_news_title%></h5>
+      <p style="color: black;"><%=type_of_news[i].type_of_news_disc%></p>
+    </div>
+  </div>
+<%}%>
+</div>
+</div>
+
+<!-- Footer -->
+<%-include('../Footer.ejs')%>

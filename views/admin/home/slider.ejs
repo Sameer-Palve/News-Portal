@@ -1,0 +1,68 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Manage Home Slider</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/manage_home_slider" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="">Slider Heading</label>
+                        <input type="text" name="slider_heading" class="form-control"
+                            value="">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="">Home Image</label>
+                        <input type="file" name="slider_image" class="form-control"
+                             required>
+                    </div>
+                    <div class="col-md-12">
+                        <label for="">Slider Description</label>
+                        <textarea type="text" name="slider_description" class="form-control"
+                            value=""></textarea>
+                    </div>
+                    <div class="col-md-12 text-center mb-5">
+                        <button class="btn bg-primary">Save Home Slider</button>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered table-hover table-striped">
+                        <tr class="bg-primary text-white">
+                            <th style="white-space: nowrap;">Sr No.</th>
+                            <th style="white-space: nowrap;">Action</th>
+                            <th style="white-space: nowrap;">Slider Heading</th>
+                            <th style="white-space: nowrap;">Home Image</th>
+                            <th style="white-space: nowrap;">Slider Description</th>
+                        </tr>
+                        <%for(var i=0;i<slides.length;i++){%>
+                        <tr style="white-space: nowrap;">
+                            <td><%=i+1%></td>
+                            <td>
+                            </a><a href="/admin/update_home_slider/<%=slides[i].home_slider_id%>">
+                                    <button class="btn bg-primary"><i class="fa fa-edit"></i></button>
+                                </a><a href="/admin/delete_home_slider/<%=slides[i].home_slider_id%>">
+                                    <button class="btn bg-danger"><i class="fa fa-trash"></i></button>
+                                </a>
+                            </td> 
+                            <td><%=slides[i].slider_heading%></td>
+                            <td><img src="/uploads/<%=slides[i].slider_image%>" style="height: 100px;width: 150px;" alt=""></td>
+                            <td><%=slides[i].slider_description.slice(0,50)%>...</td>
+                        </tr>
+                        <%}%>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <%-include("../footer.ejs")%>

@@ -1,0 +1,97 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Update Home Why Choose Us section First</h1>
+        </div>
+    </div>
+</div>
+
+
+<form action="/admin/update_home_why_choose_us" method="post" enctype="multipart/form-data">
+    <div class="container ">
+        <div class="row">
+            <div class="col-md-3">
+                <label for="">Without Color Name</label>
+                <input type="text" name="why_choose_us_heading1" class="form-control"  value="<%=choose[0].why_choose_us_heading1%>">
+            </div>
+            
+            <div class="col-md-3">
+                <label for="">With Color Name</label>
+                <input type="text" name="why_choose_us_heading2" class="form-control" value="<%=choose[0].why_choose_us_heading2%>">
+            </div>
+            <div class="col-md-6">
+                <label for="">Why Choose Us Description</label>
+                <textarea type="text" name="why_choose_us_description" rows="1" class="form-control"><%=choose[0].why_choose_us_description%></textarea>
+            </div>
+            <div class="col-md-12 text-center mb-5">
+                <button class="btn bg-primary">Update</button>
+            </div>
+        </div>
+    </div>
+</form>
+<br><br>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Manage Home Why Choose Us</h1>
+        </div>
+    </div>
+</div>
+
+<form action="/admin/manage_home_why_choose_us" method="post">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <label for="">Why Choose Us Heading</label>
+                <input type="text" name="why_choose_heading" class="form-control">
+            </div>
+            
+            <div class="col-md-6">
+                <label for="">Why Choose Us Icon Class</label>
+                <input type="text" name="why_choose_class" class="form-control">
+            </div>
+            <div class="col-md-12">
+                <label for="">Why Choose Us Description</label>
+                <textarea type="text" rows="1" name="why_choose_description" class="form-control"></textarea>
+            </div>
+            <div class="col-md-12 text-center mb-5">
+                <button class="btn bg-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</form>
+<br><br>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table table-bordered table-hover table-stripred">
+                <tr>
+                    <th>Action</th>
+                    <th>Why Choose Us Heading</th>
+                    <th>Why Choose Us Icon Class</th>
+                    <th>Why Choose Us Description</th>
+                </tr>
+                <%for(var i=0;i<us.length;i++){%>
+                    <tr>
+                        <td>
+                            <a href="/admin/edit_home_why_choose_us/<%=us[i].home_why_choose_us_id%>">
+                                <button class="btn btn-primary btn-sm  m-0 bg-primary"><i class="fa fa-edit"></i></button>
+                            </a>
+                            <a href="/admin/delete_home_why_choose_us/<%=us[i].home_why_choose_us_id%>">
+                                <button class="btn btn-primary btn-sm  m-0 bg-danger" onclick="return confirm('Are You Sure?')"><i class="fa fa-trash"></i></button>
+                            </a>
+                        </td>
+                        <td><%=us[i].why_choose_heading%></td>
+                        <td><%=us[i].why_choose_class%></td>
+                        <td><%=us[i].why_choose_description%></td>
+                    </tr>
+                <%}%>
+            </table>
+        </div>
+    </div>
+</div>
+
+        <%-include("../footer.ejs")%>

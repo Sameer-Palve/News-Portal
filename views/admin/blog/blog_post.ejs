@@ -1,0 +1,95 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Manage BLog Posts</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/save_blog_post" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+
+                
+                        <div class="col-md-6">
+                            <label for="">Title</label>
+                            <input type="text" name="blog_post_title" class="form-control"  >
+                        </div>
+                        <div class="col-md-6">
+                            <label for="">Discription</label>
+                            <input type="text" name="blog_post_disc" class="form-control"  >
+                        </div>
+                        <div class="col-md-4">
+                            <label for="">Image</label>
+                            <input type="file" name="blog_post_image" class="form-control"  required >
+                        </div>
+
+                        
+                        <div class="col-md-4">
+                            <label for="">Button Text</label>
+                            <input type="text" name="button_text" class="form-control"  >
+                        </div>
+                        <div class="col-md-4">
+                            <label for="">Button URL</label>
+                            <input type="text" name="button_url" class="form-control"  >
+                        </div>
+                   
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Save</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Blog Post List</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-3">
+            <div class="row">
+                <table class="table table-bordered text-center ">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>S.N.</th>
+                            <th>Title</th>
+                            <th>Discription</th>
+                            <th>Image</th>
+                            <th>Button Text</th>
+                            <th>Button URL</th>
+                            
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% for(var i=0;i<blog_post_list.length;i++) { %>
+                                <tr>
+                                    <td style="width: 3%; white-space: nowrap;">
+                                    
+                                        <a href="/admin/edit_blog_post/<%=blog_post_list[i].blog_post_id%>"><button class="bg-info"><i class="fa fa-edit text-white"></i></button></a>
+                                        <a href="/admin/delete_blog_post/<%=blog_post_list[i].blog_post_id%>" onclick="return confirm('ARE YOU SURE...?')"> <button class="bg-danger"><i class="fa fa-trash text-white"></i></button></a>
+                    
+                                    </td>
+                                    <td><%=i+1%></td>
+                                    <td><%=blog_post_list[i].blog_post_title%></td>
+                                    <td><%=blog_post_list[i].blog_post_disc%></td>
+                                    <td><img src="/uploads/admin/blog/blog_post/<%=blog_post_list[i].blog_post_image%>" alt="" style="width: 100px; height: 100px;"></td>
+                                    <td><%=blog_post_list[i].button_text%></td>
+                                    <td><%=blog_post_list[i].button_url%></td>
+                                </tr>
+                       <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <%-include("../footer.ejs")%>

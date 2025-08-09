@@ -1,0 +1,46 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Manage Services Info</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_our_services_info" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for=""> Title 1</label>
+                        <input type="text" name="service_info_title1" class="form-control" value="<%=service_info[0].service_info_title1%>">
+                    </div>
+                    <div class="col-md-6">
+                        <label for=""> Discription</label>
+                        <input type="text" name="service_info_disc" class="form-control" value="<%=service_info[0].service_info_disc%>">
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label for=""> Title 2</label>
+                        <input type="text" name="service_info_title2" class="form-control" value="<%=service_info[0].service_info_title2%>">
+                    </div>
+                    
+                    
+                    <div class="col-md-4">
+                        <label for=""> Image</label>
+                        <input type="file" name="service_info_image" class="form-control" value="<%=service_info[0].service_info_image%>" required>
+                    </div>
+                    <div class="col-md-2">
+                        <img src="/uploads/admin/our_services/services_info/<%=service_info[0].service_info_image%>" alt="services info" class="w-50" >                
+                    </div>
+
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Update</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        
+        <%-include("../footer.ejs")%>

@@ -1,0 +1,53 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Edit Services Card</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_our_services_card" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    <input type="hidden" name="our_services_card_id" value="<%=our_services_card_list[0].our_services_card_id %>">
+                    <div class="col-md-6">
+                        <label for="">Card Title</label>
+                        <input type="text" name="card_title" class="form-control" value="<%=our_services_card_list[0].card_title %>">
+                    </div>
+                   
+                    <div class="col-md-4">
+                        <label for="">Card Image</label>
+                        <input type="file" name="card_image" class="form-control" value="<%=our_services_card_list[0].card_image %>" required>
+                    </div>
+                    <div class="col-md-2">
+                        <img src="/uploads/admin/our_services/cards/<%=our_services_card_list[0].card_image%>" alt="" class="w-50" >                
+                    </div>
+
+                    
+
+                    <div class="col-md-12 mt-3">
+                        <h1>Manage Services Card Model</h1>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="">Card Model Title</label>
+                        <input type="text" name="card_model_title" class="form-control" value="<%=our_services_card_list[0].card_model_title %>">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="">Card Model Discription</label>
+                        <input type="text" name="card_model_disc" class="form-control" value="<%=our_services_card_list[0].card_model_disc %>">
+                    </div>
+                   
+
+
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Update</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <%-include("../footer.ejs")%>

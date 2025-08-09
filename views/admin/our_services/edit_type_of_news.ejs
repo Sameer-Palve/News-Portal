@@ -1,0 +1,32 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Edit Type Of News</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_type_of_news" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    <input type="hidden" name="type_of_news_id" value="<%=type_of_news_list[0].type_of_news_id%>">
+                    <div class="col-md-6">
+                        <label for=""> Title </label>
+                        <input type="text" name="type_of_news_title" class="form-control" value="<%=type_of_news_list[0].type_of_news_title%>" >
+                    </div>
+                    <div class="col-md-6">
+                        <label for=""> Discription</label>
+                        <input type="text" name="type_of_news_disc" class="form-control" value="<%=type_of_news_list[0].type_of_news_disc%>" >
+                    </div>
+                
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Update</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <%-include("../footer.ejs")%>

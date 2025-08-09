@@ -1,0 +1,108 @@
+<%- include("./navbar.ejs") %>
+<%- include("./header.ejs") %>
+<style>
+div.ck-editor__editable {
+  min-height: 500px;
+}
+
+input {
+  width: 95%;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+</style>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="heading">Newsletters</h1>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="home text-center">
+                <h1>Send Newsletters To Users</h1>
+                <form id="newsletter-form">
+                  <textarea name="content" id="editor">Body</textarea>
+                  <button type="submit" class="form-control btn bg-primary text-white border-0">Send</button>
+                </form>
+              </div>
+        </div>
+    </div>
+</div>
+<script>
+  let editorInstance;
+
+  ClassicEditor.create(document.getElementById("editor"), {
+    extraPlugins: [MyCustomUploadAdapterPlugin],
+  })
+    .then(editor => {
+      editorInstance = editor;
+    })
+    .catch(error => {
+      console.error(error);
+    });
+
+  document.querySelector("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    
+    const editorContent = editorInstance.getData();
+    const formData = new FormData(document.getElementById("newsletter-form"));
+    formData.append("editorContent", editorContent);
+
+    fetch('/admin/send_newsletters', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      console.log(data);
+      alert('Newsletter sent successfully!');
+    })
+    .catch(err => {
+      console.error(err);
+      alert('Failed to send newsletter.');
+    });
+  });
+
+  function MyCustomUploadAdapterPlugin(editor) {
+    editor.plugins.get('FileRepository').createUploadAdapter = (loader) => {
+      return new MyUploadAdapter(loader);
+    };
+  }
+
+  class MyUploadAdapter {
+    constructor(loader) {
+      this.loader = loader;
+    }
+
+    upload() {
+      return this.loader.file
+        .then(file => new Promise((resolve, reject) => {
+          const data = new FormData();
+          data.append('upload', file);
+
+          fetch('/admin/send_newsletters', {
+            method: 'POST',
+            body: data
+          })
+          .then(response => response.json())
+          .then(data => {
+            resolve({
+              default: data.url
+            });
+          })
+          .catch(err => {
+            reject(err);
+          });
+        }));
+    }
+
+    abort() {
+    }
+  }
+</script>
+
+<%- include ('footer.ejs') %>

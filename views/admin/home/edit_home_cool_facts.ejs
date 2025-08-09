@@ -1,0 +1,35 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Update Home Our Services</h1>
+        </div>
+    </div>
+</div>
+
+<form action="/admin/edit_home_cool_facts" method="post">
+    <div class="container ">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="">Cool Facts Heading</label>
+                <input type="hidden" name="home_cool_facts_id" class="form-control" value="<%=facts[0].home_cool_facts_id%>">
+                <input type="text" name="cool_facts_heading" class="form-control" value="<%=facts[0].cool_facts_heading%>">
+            </div>
+            
+            <div class="col-md-4">
+                <label for="">Cool Facts Count</label>
+                <input type="text" name="cool_facts_count" class="form-control" value="<%=facts[0].cool_facts_count%>">
+            </div>
+            <div class="col-md-4">
+                <label for="">Cool Facts Icon Class</label>
+                <input type="text" name="cool_facts_icon_class" class="form-control" value="<%=facts[0].cool_facts_icon_class%>">
+            </div>
+            <div class="col-md-12 text-center mb-5">
+                <button class="btn bg-primary">Update</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<%-include("../footer.ejs")%>

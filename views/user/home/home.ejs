@@ -1,0 +1,387 @@
+<%-include('../Navbar.ejs')%>
+
+
+    <!-- slider start  -->
+    <section style="border-top: 2px solid white;">
+            <div class="container-fluid text-white text-center">
+                <div class="row">
+                    <div class="col-md-12 p-0">
+                        <section class="cd-slider">
+                            <ul>
+                                <% for(var i=0; i<slider.length; i++) { %>
+                                <li data-color="#d2b7ed">
+                                    <div class="content w-100" style="position: absolute; z-index: 2; ">
+                                        <blockquote>
+                                            <div>
+                                                <h1><%= slider[i].slider_heading %></h1>
+                                                <p style="text-align: center; font-size: 15px; margin-left: 20px;"><%= slider[i].slider_description.slice(0,100) %>...</p>
+                                            </div>
+                                        </blockquote>
+                                    </div>
+                                    <img src="/uploads/<%= slider[i].slider_image %>" alt="" class="image w-50 h-100" style="position: relative; z-index: 1; left: 40%; ">
+                                </li>
+                                <% } %>
+                            </ul>
+                            <nav>
+                                <div><a class="prev" href="#"></a></div>
+                                <div><a class="next" href="#"></a></div>
+                            </nav>
+                        </section>
+                          
+
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: lavender">
+        <div class="container card_cont">
+            <div class="row">
+                <%for(var i=0;i<sub_slider.length;i++){%>
+                <div class="col-md-3 p-2 subcard_cont">
+                    <div class="e-card playing">
+                        <div class="image"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="infotop">
+                            <i class="<%=sub_slider[i].class_name%>" style="font-size: 50px !important;"></i>
+                            <br>
+                            <%=sub_slider[i].slider_heading%>
+                            <br>
+                            <div class="name"><%=sub_slider[i].slider_sub_heading%></div>
+                        </div>
+                    </div>
+                </div>
+                <%}%>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="we-offer-area text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="site-heading text-center">
+                        <h2><%=service1[0].our_services_heading1%><span><%=service1[0].our_services_heading2%></span></h2>
+                        <h4><%=service1[0].our_services_description%></h4>
+                    </div>
+                </div>
+            </div>
+            <div class="row our-offer-items less-carousel">
+                <!-- Single Item -->
+                 <%for(var i=0;i<service2.length;i++){%>
+                <div class="col-md-4 col-sm-6 equal-height">
+                    <div class="item">
+                        <i class="<%=service2[i].our_services_icon_class%>"></i>
+                        <h4><%=service2[i].our_services_heading%></h4>
+                        <p><%=service2[i].our_services_sub_heading%>
+                        </p>
+                    </div>
+                </div>
+                 <%}%>
+                <!-- End Single Item -->
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <section>
+
+        <div class="container text-center mt-5 mb-5">
+            <div class="site-heading text-center">
+                <h2><%=facts1[0].cool_facts_heading1%> <span><%=facts1[0].cool_facts_heading2%></span></h2>
+                <h4><%=facts1[0].cool_facts_description%></h4>
+            </div>
+            <div class="row">
+                <style>
+                    .facts_box_counter:hover{
+                        box-shadow: 0px 0px 0px 10px white;
+                        outline-offset: 5px solid rgb(0, 0, 0);
+                    }
+                </style>
+                <%for(var i=0;i<facts2.length;i++){%>
+                <div class="col-sm-3">
+                    <div style="border: 2px solid rgb(149, 145, 145);" class="rounded facts_box_counter">
+                    <i class="<%=facts2[i].cool_facts_icon_class%>"></i>
+                    <h2 data-max="<%=facts2[i].cool_facts_count%>" class="mt-1"><br>
+                        <h5><%=facts2[i].cool_facts_heading%></h5></h2>
+                </div>
+            </div>
+                <%}%>
+                <!-- <div class="col-sm-3">
+                    <i class="fa fa-code counteri"></i>
+                    <h2 data-max="25000"><br>
+                        Lines of code</h2>
+                </div>
+                <div class="col-sm-3">
+                    <i class="fa fa-lock counteri"></i>
+                    <h2 data-max="10"><br> Projects</h2>
+                </div>
+                <div class="col-sm-3">
+                    <i class="fa fa-briefcase counteri"></i>
+                    <h2 data-max="30" id="test"><br> Developers</h2>
+                </div> -->
+            </div>
+        </div>
+
+    </section>
+
+
+
+
+
+    <section style="background-color: lavender;">
+        <div class="container mb-5">
+            <div class="site-heading text-center pt-5 pb-5">
+                <h2><%=innovation[0].driving_innovation_heading1%><span><%=innovation[0].driving_innovation_heading2%></span></h2>
+                <h4><%=innovation[0].driving_innovation_heading%></h4>
+            </div>
+            <div class="row pb-5">
+                <div class="col-md-6">
+                    <h3><%=innovation[0].driving_innovation_image_heading%></h3>
+                    <p class="p-5" style="text-align: justify;">
+                        <%-innovation[0].driving_innovation_description%>
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <img src="/uploads/<%=innovation[0].driving_innovation_image%>" alt="Commute Image">
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+    <!-- why choose us  -->
+    <div class="feat bg-gray pt-5 pb-5">
+        <div class="container">
+            <div class="row">
+                <div class="section-head col-sm-12">
+                    <h4><span><%=why_choose1[0].why_choose_us_heading1%></span> <%=why_choose1[0].why_choose_us_heading2%></h4>
+                    <p><%=why_choose1[0].why_choose_us_description%></p>
+                </div>
+                <%
+                var color=['one','two','three','four','five','six','one','two','three','four','five','six']
+                for(var i=0;i<why_choose2.length;i++){%>
+                <div class="col-lg-4 col-sm-6">
+                    
+                    <div class="item11"> <span class="icon feature_box_col_<%=color[i]%>"><i class="<%=why_choose2[i].why_choose_class%>"></i></span>
+                        <h6><%=why_choose2[i].why_choose_heading%></h6>
+                        <p><%=why_choose2[i].why_choose_description.slice(0,75)%>...</p>
+                    </div>
+                </div>
+                <%}%>
+                <!-- <div class="col-lg-4 col-sm-6">
+                    <div class="item11"> <span class="icon feature_box_col_two"><i class="fa fa-anchor"></i></span>
+                        <h6>Creative Design</h6>
+                        <p>We are always creative and and always lisen our costomers and we mix these two things
+                            and make beast design.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6">
+                    <div class="item11"> <span class="icon feature_box_col_three"><i
+                                class="fa fa-hourglass-half"></i></span>
+                        <h6>24 x 7 User Support</h6>
+                        <p>If our customer has any problem and any query we are always happy to help then.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6">
+                    <div class="item11"> <span class="icon feature_box_col_four"><i class="fa fa-database"></i></span>
+                        <h6>Business Growth</h6>
+                        <p>Everyone wants to live on top of the mountain, but all the happiness and growth
+                            occurs while you're climbing it</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6">
+                    <div class="item11"> <span class="icon feature_box_col_five"><i class="fa fa-upload"></i></span>
+                        <h6>Market Strategy</h6>
+                        <p>Holding back technology to preserve broken business models is like allowing
+                            blacksmiths to veto the internal combustion engine in order to protect their
+                            horseshoes.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6">
+                    <div class="item11"> <span class="icon feature_box_col_six"><i class="fa fa-camera"></i></span>
+                        <h6>Affordable cost</h6>
+                        <p>Love is a special word, and I use it only when I mean it. You say the word too much
+                            and it becomes cheap.</p>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+
+    <!-- why choose us end  -->
+
+
+
+
+    <section class="home">
+        <div id="carousel" class="carousel slide" data-ride="carousel">
+            <div class="carousel-controls">
+                <ol class="carousel-indicators">
+                    <%for(var i=0;i<client_says.length;i++){%>
+                    <li data-target="#carousel" data-slide-to="<%=i%>" class="<%=(i==0)?'active':''%>" style="background-image:url('/uploads/admin/<%=client_says[i].client_image%>')"></li>
+                    <%}%>
+
+                </ol>
+                <a class="carousel-control-prev" href="#carousel" role="button" data-slide="prev">
+                    <i class="fa-regular fa-circle-down fa-rotate-90" style="font-size: 40px;"></i>
+                </a>
+                <a class="carousel-control-next" href="#carousel" role="button" data-slide="next">
+                    <i class="fa-regular fa-circle-down fa-rotate-270" style="font-size: 40px;"></i>
+                </a>
+            </div>
+            <div class="carousel-inner">
+                <%for(var i=0;i<client_says.length;i++){%>
+                <div class="pt-5 carousel-item text-center <%=(i==0)?'active':''%>">
+                    <p className='text-center font-weight-bold'>What's Happen Here</p>
+                    <h2 className='mt-3 mb-3'>What Client Says</h2>
+                    <div className="container">
+                        <img src="/uploads/admin/<%=client_says[i].client_image%>" style="width:100px;height: 100px; border-radius: 50%;" title="img" />
+                        <h6><%=client_says[i].client_name%></h6>
+                        <h5><%=client_says[i].client_profession%></h5>
+                        <h6 className='p-5'><%=client_says[0].what_client_sayss%></h6>
+                    </div>
+                </div>
+                <%}%>
+                
+            </div>
+        </div>
+    </section>
+    <script>
+        (function() {
+      
+      var autoUpdate = false,
+          timeTrans = 4000;
+      
+        var cdSlider = document.querySelector('.cd-slider'),
+            item = cdSlider.querySelectorAll("li"),
+            nav = cdSlider.querySelector("nav");
+    
+        item[0].className = "current_slide";
+    
+        for (var i = 0, len = item.length; i < len; i++) {
+            var color = item[i].getAttribute("data-color");
+            item[i].style.backgroundColor=color;
+        }
+    
+        // Detect IE
+        // hide ripple effect on IE9
+        var ua = window.navigator.userAgent;
+            var msie = ua.indexOf("MSIE");
+            if ( msie > 0 ) {
+                var version = parseInt(ua.substring(msie+ 5, ua.indexOf(".", msie)));
+                if (version === 9) { cdSlider.className = "cd-slider ie9";}
+        }
+    
+        if (item.length <= 1) {
+            nav.style.display = "none";
+        }
+    
+        function prevSlide() {
+            var currentSlide = cdSlider.querySelector("li.current_slide"),
+                prevElement = currentSlide.previousElementSibling,
+                prevSlide = ( prevElement !== null) ? prevElement : item[item.length-1],
+                prevColor = prevSlide.getAttribute("data-color"),
+                el = document.createElement('span');
+    
+            currentSlide.className = "";
+            prevSlide.className = "current_slide";
+    
+            nav.children[0].appendChild(el);
+    
+            var size = ( cdSlider.clientWidth >= cdSlider.clientHeight ) ? cdSlider.clientWidth*2 : cdSlider.clientHeight*2,
+                ripple = nav.children[0].querySelector("span");
+    
+            ripple.style.height = size + 'px';
+            ripple.style.width = size + 'px';
+            ripple.style.backgroundColor = prevColor;
+    
+            ripple.addEventListener("webkitTransitionEnd", function() {
+                if (this.parentNode) {
+                    this.parentNode.removeChild(this);
+                }
+            });
+    
+            ripple.addEventListener("transitionend", function() {
+                if (this.parentNode) {
+                    this.parentNode.removeChild(this);
+                }
+            });
+    
+        }
+    
+        function nextSlide() {
+            var currentSlide = cdSlider.querySelector("li.current_slide"),
+                nextElement = currentSlide.nextElementSibling,
+                nextSlide = ( nextElement !== null ) ? nextElement : item[0],
+                nextColor = nextSlide.getAttribute("data-color"),
+                el = document.createElement('span');
+    
+            currentSlide.className = "";
+            nextSlide.className = "current_slide";
+    
+            nav.children[1].appendChild(el);
+    
+            var size = ( cdSlider.clientWidth >= cdSlider.clientHeight ) ? cdSlider.clientWidth*2 : cdSlider.clientHeight*2,
+                  ripple = nav.children[1].querySelector("span");
+    
+            ripple.style.height = size + 'px';
+            ripple.style.width = size + 'px';
+            ripple.style.backgroundColor = nextColor;
+    
+            ripple.addEventListener("webkitTransitionEnd", function() {
+                if (this.parentNode) {
+                    this.parentNode.removeChild(this);
+                }
+            });
+    
+            ripple.addEventListener("transitionend", function() {
+                if (this.parentNode) {
+                    this.parentNode.removeChild(this);
+                }
+            });
+    
+        }
+    
+        updateNavColor();
+    
+        function updateNavColor () {
+            var currentSlide = cdSlider.querySelector("li.current_slide");
+    
+            var nextColor = ( currentSlide.nextElementSibling !== null ) ? currentSlide.nextElementSibling.getAttribute("data-color") : item[0].getAttribute("data-color");
+            var	prevColor = ( currentSlide.previousElementSibling !== null ) ? currentSlide.previousElementSibling.getAttribute("data-color") : item[item.length-1].getAttribute("data-color");
+    
+            if (item.length > 2) {
+                nav.querySelector(".prev").style.backgroundColor = prevColor;
+                nav.querySelector(".next").style.backgroundColor = nextColor;
+            }
+        }
+    
+        nav.querySelector(".next").addEventListener('click', function(event) {
+            event.preventDefault();
+            nextSlide();
+            updateNavColor();
+        });
+    
+        nav.querySelector(".prev").addEventListener("click", function(event) {
+            event.preventDefault();
+            prevSlide();
+            updateNavColor();
+        });
+      
+      //autoUpdate
+      setInterval(function() {
+        if (autoUpdate) {
+          nextSlide();
+          updateNavColor();
+        };
+        },timeTrans);
+    
+    })();
+    </script>
+<%-include('../Footer.ejs')%>

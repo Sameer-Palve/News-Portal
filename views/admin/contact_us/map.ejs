@@ -1,0 +1,39 @@
+<%-include("../navbar.ejs")%>
+<%-include("../header.ejs")%>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Manage Social Media Links</h1>
+        </div>
+    </div>
+</div>
+
+<form action="/admin/update_map" method="post" enctype="multipart/form-data">
+    <div class="container ">
+        <div class="row">
+        
+            <div class="col-md-12">
+                <label for="">Location</label>
+                <input type="text" name="location" class="form-control" value="<%=contact_map_list[0].location%>">
+                <p>*Note -Copy iframe Src Only </p>
+                <iframe
+            src="<%=contact_map_list[0].location%>"
+            width="600"
+            height="450"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="w-100 h-50 mt-5"
+          ></iframe>
+            </div>
+
+            <div class="col-md-12 text-center mb-5  ">
+                <button class="btn ">Update</button>
+             </div>
+        </div>
+    </div>
+</form>
+
+<%-include("../footer.ejs")%>

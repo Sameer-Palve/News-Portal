@@ -1,0 +1,37 @@
+<%-include("./navbar.ejs")%>
+<%-include("./header.ejs")%>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Add Newspaper</h1>
+        </div>
+    </div>
+</div>
+
+<form action="/update_newspaper" method="post" >
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <label for="">Newspaper Name</label>
+                <input type="text" name="newspaper_name"  class="form-control" value="<%=newspaper_info[0].newspaper_name%>">
+            </div>
+            <div class="col-md-6">
+                <label for="">Newspaper Count</label>
+                <input type="text" name="newspaper_count"  class="form-control" value="<%=newspaper_info[0].newspaper_count%>">
+            </div>
+            <div class="col-md-6">
+                <label for="">Newspaper Edition</label>
+                <input type="text" name="newspaper_edition"  class="form-control" value="<%=newspaper_info[0].newspaper_edition%>">
+            </div>
+            <div class="col-md-6">
+                <label for="">Newspaper Publisher</label>
+                <input type="text" name="newspaper_publisher"  class="form-control" value="<%=newspaper_info[0].newspaper_publisher%>">
+            </div>
+            <div class="col-md-12 text-center">
+               <button class="btn ">Update</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<%-include("./footer.ejs")%>

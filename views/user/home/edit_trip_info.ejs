@@ -1,0 +1,116 @@
+<%- include('../navbar.ejs') %>
+<%- include('./profilenav.ejs') %>  
+<div class="container-fluid">
+  <div class="row d-flex justify-content-center">
+    <div class="col-sm-12 col-lg-5">
+      <form action="/update_newspaper_trip" class="news_form mb-5" method="post" id="newspaper_trip_form">
+        <h3 class="text-center">Make Your Newspaper Trip</h3>
+        <% var sell_newspaper;%>  
+        <small class="p-0 m-0 ml-3">Total No of Newspapers Count :- </small class="p-0 m-0">
+        <p class="text-center m-0 p-0"><strong>Note:- </strong>
+          <% for (var i = 0; i < newspapers.length; i++) { %>
+            <%= newspapers[i].newspaper_name %> :- <%= newspapers[i].newspaper_sell %>, 
+          <% } %>
+        </p>
+        <div class="row">
+          <div class="col-6">
+            <label for="start-location" class="rent_news_label">
+              <span class="rent_news_title">Start Location</span>
+              <input type="hidden" name="newspaper_trip_id" value="<%=trips[0].newspaper_trip_id%>">
+              <input class="car_news_input-field form-controls" type="text"
+                id="start-location" name="start_location" placeholder="Start Location" value="<%=trips[0].start_location%>" />
+            </label>
+            <label for="end_location" class="rent_news_label">
+              <span class="rent_news_title">End Location</span>
+              <input class="car_news_input-field form-controls" type="text" id="end_location"
+                name="end_location" placeholder="End Location"  value="<%=trips[0].end_location%>"/>
+            </label>
+            <label for="date" class="rent_news_label">
+                <span class="rent_news_title">Date</span>
+                <input class="car_news_input-field_date form-controls w-100" type="date"
+                    id="date" name="date" value="<%= trips[0].date ? new Date(trips[0].date).toISOString().slice(0, 10) : '' %>" required/>
+            </label>
+            <label for="kilometers" class="rent_news_label">
+              <span class="rent_news_title">Kilometers (KM)</span>
+              <input class="car_news_input-field form-controls" type="number" id="kilometers"
+                placeholder="Kilometers (KM)" name="kilometers"  value="<%=trips[0].kilometers%>"/>
+            </label>
+            <label for="driver_name" class="rent_news_label">
+              <span class="rent_news_title">Driver Name</span>
+              <input class="car_news_input-field form-controls" type="text" id="driver_name"
+                placeholder="Driver Name" name="driver_name"  value="<%=trips[0].driver_name%>"/>
+            </label>
+          </div>
+          <div class="col-6">
+            <label for="bike_name" class="rent_news_label">
+              <span class="rent_news_title">Bike Name</span>
+              <input class="car_news_input-field form-controls" type="text" id="bike_name"
+                name="bike_name" placeholder="Bike Name"  value="<%=trips[0].bike_name%>"/>
+            </label>
+            <label for="bike_no" class="rent_news_label">
+              <span class="rent_news_title">Bike No</span>
+              <input class="car_news_input-field form-controls" type="text" id="bike_no"
+                name="bike_no" placeholder="Bike No"  value="<%=trips[0].bike_no%>"/>
+            </label>
+            <label for="newspaper_count" class="rent_news_label">
+              <span class="rent_news_title">Newspaper Count</span>
+              <input class="car_news_input-field form-controls" type="number" id="newspaper_count"
+                placeholder="Newspaper Count" name="newspaper_count" min="0" max="<%= sell_newspaper %>"  value="<%=trips[0].newspaper_count%>"/>
+            </label>
+            <label for="newspaper_name" class="rent_news_label">
+              <span class="rent_news_title">Newspaper Name</span>
+              <select class="car_news_input-field form-controls" id="newspaper_name"
+                placeholder="Newspaper Name" name="newspaper_id"
+                onchange="newspaperChange(event)">
+                <option selected disabled>Choose Now</option>
+                <% for (var i = 0; i < newspapers.length; i++) { %>
+                  <option value="<%= newspapers[i].newspaper_id %>">
+                    <%= newspapers[i].newspaper_name %>
+                  </option>
+                <% } %>
+              </select>
+            </label>
+            <label for="driving-expense" class="rent_news_label">
+              <span class="rent_news_title">Driving Expense</span>
+              <input class="car_news_input-field form-controls" type="number"
+                id="driving-expense" placeholder="Driving Expense"
+                name="driving_expense" value="<%=trips[0].driving_expense%>"/>
+            </label>
+          </div>
+        </div>
+        <button class="checkout-btn mb-3" id="submitbutton">Submit</button>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+  function newspaperChange(event) {
+    var newspaper = event.target.value;
+    var count = document.getElementById('newspaper_count').value;
+
+    if (!newspaper) {
+      return; // If no newspaper is selected, exit the function
+    }
+
+    var obj = { "count": count, "newspaper": newspaper };
+
+    $.ajax({
+      url: '/find_newspaper_valid',
+      data: obj,
+      method: "post"
+    }).done(function (res) {
+      document.getElementById('newspaper_count').min = res.min_count;
+      document.getElementById('newspaper_count').max = res.max_count;
+      console.log(res);
+      console.log("Newspaper sell:", res.newspaper_sell);
+      console.log("Min count:", res.min_count);
+      console.log("Max count:", res.max_count);
+    }).fail(function (jqXHR, textStatus, errorThrown) {
+      console.error("AJAX request failed:", textStatus, errorThrown);
+      alert("AJAX request failed: " + textStatus + ", " + errorThrown);
+    });
+  }
+  document.getElementById('newspaper_name').addEventListener('change', newspaperChange);
+</script>
+<%- include('./profilefot.ejs') %>  
+<%- include('../footer.ejs') %>

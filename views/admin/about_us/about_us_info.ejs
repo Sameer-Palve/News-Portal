@@ -1,0 +1,77 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+    <style>
+        h1{
+            color: #5f5394;
+        }
+    </style>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1 class="text-white">Manage <span style="color: #ffac26 ;">About Us</span>  Information</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_about_us_info" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    <div class="col-md-12 mt-3">
+                    <h1>Manage About Us</h1>
+                </div>
+                    <div class="col-md-6">
+                        <label for="">About Us Title </label>
+                        <input type="text" name="about_title" class="form-control" value="<%=about_us_info[0].about_title%>" >
+                    </div>
+                    <div class="col-md-6">
+                        <label for="">About Us Discription</label>
+                        <input type="text" name="about_disc" class="form-control" value="<%=about_us_info[0].about_disc%>" >
+                    </div>
+
+                    <div class="col-md-12 mt-3">
+                        <h1>Manage Mission</h1>
+                    </div>
+                        <div class="col-md-6">
+                            <label for="">Mission Title </label>
+                            <input type="text" name="mission_title" class="form-control" value="<%=about_us_info[0].mission_title%>" >
+                        </div>
+                        <div class="col-md-6">
+                            <label for="">Mission Discription</label>
+                            <input type="text" name="mission_disc" class="form-control" value="<%=about_us_info[0].mission_disc%>" >
+                        </div>
+                        <div class="col-md-6">
+                            <label for="">Mission Image</label>
+                            <input type="file" name="mission_image" class="form-control" value="<%=about_us_info[0].mission_image%>" >
+                        </div>
+                        <div class="col-md-2">
+                           <img src="/uploads/admin/about_us/mission/<%=about_us_info[0].mission_image%>" alt="" class="w-100 mt-3">
+                        </div>
+
+                    <div class="col-md-12 mt-3">
+                        <h1>Manage Vission</h1>
+                    </div>
+                        <div class="col-md-6">
+                            <label for="">Vission Title </label>
+                            <input type="text" name="vission_title" class="form-control" value="<%=about_us_info[0].vission_title%>" >
+                        </div>
+                        <div class="col-md-6">
+                            <label for="">Vission Discription</label>
+                            <input type="text" name="vission_disc" class="form-control" value="<%=about_us_info[0].vission_disc%>" >
+                        </div>
+                        <div class="col-md-6">
+                            <label for="">Vission Image</label>
+                            <input type="file" name="vission_image" class="form-control" value="<%=about_us_info[0].vission_image%>" >
+                        </div>
+                        <div class="col-md-2">
+                            <img src="/uploads/admin/about_us/vission/<%=about_us_info[0].vission_image%>" alt="" class="w-100 mt-3">
+                         </div>
+                
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Update</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <%-include("../footer.ejs")%>

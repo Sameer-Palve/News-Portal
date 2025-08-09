@@ -1,0 +1,91 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Manage Services Card</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/save_our_services_card" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="">Card Title</label>
+                        <input type="text" name="card_title" class="form-control">
+                    </div>
+                   
+                    <div class="col-md-6">
+                        <label for="">Card Image</label>
+                        <input type="file" name="card_image" class="form-control">
+                    </div>
+
+                    
+
+                    <div class="col-md-12 mt-3">
+                        <h1>Manage Services Card Model</h1>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="">Card Model Title</label>
+                        <input type="text" name="card_model_title" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="">Card Model Discription</label>
+                        <input type="text" name="card_model_disc" class="form-control">
+                    </div>
+                   
+
+
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Save</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Services Card List</h1>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mt-3">
+            <div class="row">
+                <table class="table table-bordered text-center ">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>S.N.</th>
+                            <th>Card Title</th>
+                            <th>Image</th>
+                            <th>Card Model Title</th>
+                            <th>Card Model Dis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% for(var i=0;i<our_services_card_list.length;i++) { %>
+                                <tr>
+                                    <td style="width: 3%; white-space: nowrap;">
+                                            
+                                        <a href="/admin/edit_our_services_card/<%=our_services_card_list[i].our_services_card_id%>"><button class="bg-info"><i class="fa fa-edit text-white"></i></button></a>
+                                        <a href="/admin/delete_our_services_card/<%=our_services_card_list[i].our_services_card_id%>" onclick="return confirm('ARE YOU SURE...?')"> <button class="bg-danger"><i class="fa fa-trash text-white"></i></button></a>
+                    
+                                    </td>
+                                    <td><%=i+1%></td>
+                                    <td><%=our_services_card_list[i].card_title%></td>
+                                    <td><img src="/uploads/admin/our_services/cards/<%=our_services_card_list[i].card_image%>" alt="" class="w-50"></td>
+                                    <td><%=our_services_card_list[i].card_model_title%></td>
+                                    <td><%=our_services_card_list[i].card_model_disc%></td>
+                                </tr>
+                       <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <%-include("../footer.ejs")%>

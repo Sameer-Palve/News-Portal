@@ -1,0 +1,75 @@
+<%-include("./navbar.ejs")%>
+<%-include("./header.ejs")%>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table table-bordered">
+                <tr class="text-center">
+                    <th>Action</th>
+                    <th>SrNo</th>
+                    <th>Driver Name</th>
+                    <th>Driver Mobile</th>
+                    <th>Driver Email</th>
+                    <th>Driver Bike No</th>
+                    <th>Driver License No</th>
+                    <th>Driver Aggriment</th>
+                </tr>
+
+                <%
+                for (i=0;i <driver_reg_data.length;i++) { %>
+
+                    <tr>
+                        <td>
+                            <a href="/admin/delete_driver/<%=driver_reg_data[i].driver_id%>" onclick="return confirm ('Are You Sure Delete')">
+                                <button class="btn btn-outline-danger bg-danger btn-sm"><i class="fa fa-trash"></i></button>
+                            </a>
+                        </td>
+                        <!-- <td style="width: 200px;">
+                            <% if (driver_reg_data[i].status == 'pending') { %>
+                                <a href="/admin/approved_driver/<%=driver_reg_data[i].driver_id%>/approve" onclick="return confirm('Are you sure you want to approve?')">
+                                    <div class="btn btn-outline-success btn-sm">
+                                        Approve
+                                    </div>
+                                </a>
+                                <a href="/admin/reject_driver/<%=driver_reg_data[i].driver_id%>/reject" onclick="return confirm('Are you sure you want to reject?')">
+                                    <div class="btn btn-outline-danger btn-sm">
+                                        Reject
+                                    </div>
+                                </a>
+                            <% } else if (driver_reg_data[i].status == 'reject') { %>
+                                <span class="text-danger">
+                                    <i class="fa-regular fa-circle-xmark" style="font-size: 1rem;"></i>
+                                </span>
+                            <% } else { %>
+                                <span class="text-success" style="font-size: 1rem;">
+                                    <i class="fa-regular fa-circle-check"></i>
+                                </span>
+                            <% } %>
+                        </td> -->
+                        
+                        <td><%=i+1%></td>
+                        <td><%=driver_reg_data[i].driver_name%></td>
+                        <td><%=driver_reg_data[i].driver_mobile%></td>
+                        <td><%=driver_reg_data[i].driver_email%></td>
+                        <td><%=driver_reg_data[i].driver_bikeNo%></td>
+                        <td><%=driver_reg_data[i].driver_licenceNo%></td>
+                        <td><%if(driver_reg_data[i].driver_confermation=='on'){%>
+                            <span class="text-success" style="font-size: 1rem;">
+                                <i class="fa-regular fa-circle-check"></i>
+                            </span>
+                        <%}else{%>
+                            <span class="text-danger">
+                                <i class="fa-regular fa-circle-xmark" style="font-size: 1rem;"></i>
+                            </span>
+                        <%}%>
+                        </td>
+
+                    </tr>
+                
+                <% } %>
+             </table>
+        </div>
+    </div>
+</div>
+
+<%- include ('footer.ejs') %>

@@ -1,0 +1,82 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Manage <span style="color: #ffac26 ;">E-News</span> Paper </h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/save_e_news_paper" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="">Title</label>
+                        <input type="text" name="e_news_paper_title" class="form-control"
+                           >
+                    </div>
+                    <div class="col-md-6 ">
+                        <label for="">Image</label>
+                        <input type="file" name="e_news_paper_image" class="form-control"
+                           >
+                    </div>
+
+                    <div class="col-md-12">
+                        <label for="">URL</label>
+                        <input type="text" name="e_news_paper_url" class="form-control"
+                           >
+                    </div>
+
+
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Save</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>E-News Paper List</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-3">
+            <div class="row">
+                <table class="table table-bordered text-center ">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>S.N.</th>
+                            <th>Title</th>
+                            <th>URL</th>
+                            <th>Image</th>
+                            
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% for(var i=0;i<e_news_paper_info.length;i++) { %>
+                                <tr>
+                                    <td style="width: 3%; white-space: nowrap;">
+                                    
+                                        <a href="/admin/edit_e_news_paper/<%=e_news_paper_info[i].e_news_paper_id%>"><button class="bg-info"><i class="fa fa-edit text-white"></i></button></a>
+                                        <a href="/admin/delete_e_news_paper/<%=e_news_paper_info[i].e_news_paper_id%>" onclick="return confirm('ARE YOU SURE...?')"> <button class="bg-danger"><i class="fa fa-trash text-white"></i></button></a>
+                    
+                                    </td>
+                                    <td><%=i+1%></td>
+                                    <td><%=e_news_paper_info[i].e_news_paper_title%></td>
+                                    <td><%=e_news_paper_info[i].e_news_paper_url%></td>
+                                    <td><img src="/uploads/admin/blog/e_news_paper/<%=e_news_paper_info[i].e_news_paper_image%>" alt="" style="width: 100px; height: 100px;"></td>
+                                </tr>
+                       <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <%-include("../footer.ejs")%>

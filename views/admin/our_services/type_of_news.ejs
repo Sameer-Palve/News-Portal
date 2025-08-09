@@ -1,0 +1,62 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Manage Type Of News</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/save_type_of_news" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for=""> Title </label>
+                        <input type="text" name="type_of_news_title" class="form-control" >
+                    </div>
+                    <div class="col-md-6">
+                        <label for=""> Discription</label>
+                        <input type="text" name="type_of_news_disc" class="form-control" >
+                    </div>
+                
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Save</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="container mt-3">
+            <div class="row">
+                <table class="table table-bordered text-center ">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>S.N.</th>
+                            <th>Title</th>
+                            <th>Discription</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% for(var i=0;i<type_of_news_list.length;i++) { %>
+                                <tr>
+                                    <td style="width: 3%; white-space: nowrap;">
+                                            
+                                        <a href="/admin/edit_type_of_news/<%=type_of_news_list[i].type_of_news_id%>"><button class="bg-info"><i class="fa fa-edit text-white"></i></button></a>
+                                        <a href="/admin/delete_type_of_news/<%=type_of_news_list[i].type_of_news_id%>" onclick="return confirm('ARE YOU SURE...?')"> <button class="bg-danger"><i class="fa fa-trash text-white"></i></button></a>
+                    
+                                    </td>
+                                    <td><%=i+1%></td>
+                                    <td><%=type_of_news_list[i].type_of_news_title%></td>
+                                    <td><%=type_of_news_list[i].type_of_news_disc%></td>
+                                    
+                                </tr>
+                       <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <%-include("../footer.ejs")%>

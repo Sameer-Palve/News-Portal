@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC Form</title>
+    <style>
+        .kyc_form {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        .kyc_form .form-label {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .error-message {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <%- include('Navbar.ejs') %>
+    <div class="container kyc_form">
+        <div class="row">
+            <div class="col-md-12 p-0 text-center">
+                <h1 class="vishal p-2 mt-3"><u>KYC FORM</u></h1>
+            </div>
+            <div class="col-md-12 mt-3">
+                <form id="kycForm" action="/submit_kyc" method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label for="driver_name" class="form-label">Driver Name</label>
+                            <input type="hidden" name="driver_id" value="<%= kycs[0].driver_id %>" required>
+                            <input type="text" class="form-control" id="driver_name" name="driver_name" placeholder="Enter Driver Name" value="<%= kycs[0].driver_name %>" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="driver_mobile" class="form-label">Driver Mobile</label>
+                            <input type="text" class="form-control" id="driver_mobile" name="driver_mobile" placeholder="Enter Driver Mobile" value="<%= kycs[0].driver_mobile %>" readonly required>
+                        </div>
+                        <div class="col-md_3">
+                            <label for="driver_email" class="form-label">Driver Email</label>
+                            <input type="email" class="form-control" id="driver_email" name="driver_email" placeholder="Enter Driver Email" value="<%= kycs[0].driver_email %>" readonly required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="vehicle_type" class="form-label">Vehicle Type</label>
+                            <input type="text" class="form-control" id="vehicle_type" name="vehicle_type" placeholder="Enter Vehicle Type" required value="<%= kycs[0].vehicle_type %>">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="driver_bikeNo" class="form-label">Driver Vehicle Number</label>
+                            <input type="text" class="form-control" id="driver_bikeNo" name="driver_bikeNo" placeholder="Enter Vehicle Number" value="<%= kycs[0].driver_bikeNo %>" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="driver_licenceNo" class="form-label">Driver Licence Number</label>
+                            <input type="text" class="form-control" id="driver_licenceNo" name="driver_licenceNo" placeholder="Enter Licence Number" required value="<%= kycs[0].driver_licenceNo %>">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="driver_password" class="form-label">Update Driver Password</label>
+                            <input type="password" class="form-control" id="driver_password" name="driver_password" placeholder="Enter Password" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="driver_confermation" class="form-label">Confirmation Password</label>
+                            <input type="password" class="form-control" id="driver_confermation" name="driver_confermation" placeholder="Confirm Password" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="driver_dob" class="form-label">Driver DOB</label>
+                            <input type="date" class="form-control" id="driver_dob" name="driver_dob" required value="<%=kycs[0].driver_dob%>">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="driver_gender" class="form-label">Driver Gender</label>
+                            <select class="form-control" id="driver_gender" name="driver_gender" required>
+                                <option value="male" <%= kycs[0].driver_gender === 'male' ? 'selected' : '' %>>Male</option>
+                                <option value="female" <%= kycs[0].driver_gender === 'female' ? 'selected' : '' %>>Female</option>
+                                <option value="other" <%= kycs[0].driver_gender === 'other' ? 'selected' : '' %>>Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="driver_vehicle" class="form-label">Driver Vehicle</label>
+                            <input type="text" class="form-control" id="driver_vehicle" name="driver_vehicle" placeholder="Enter Vehicle" required value="<%= kycs[0].driver_vehicle %>">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="idtype" class="form-label">ID Type</label>
+                            <input type="text" class="form-control" id="idtype" name="idtype" placeholder="Enter ID Type" required value="<%= kycs[0].idtype %>">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="idproof" class="form-label">Upload ID Proof</label>
+                            <input type="file" class="form-control" id="idproof" name="idproof" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="driver_image" class="form-label">Driver Profile Image</label>
+                            <input type="file" class="form-control" id="driver_image" name="driver_image" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="city" class="form-label">City</label>
+                            <input type="text" class="form-control" id="city" name="city" placeholder="Enter City" required value="<%= kycs[0].city %>">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="state" class="form-label">State</label>
+                            <input type="text" class="form-control" id="state" name="state" placeholder="Enter State" required value="<%= kycs[0].state %>">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="zipcode" class="form-label">Zip Code</label>
+                            <input type="text" class="form-control" id="zipcode" name="zipcode" placeholder="Enter Zip Code" required value="<%= kycs[0].zipcode %>">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" class="form-control" id="country" name="country" placeholder="Enter Country" required value="<%= kycs[0].country %>">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea type="text" class="form-control" id="address" name="address" placeholder="Enter Address" required><%= kycs[0].address %></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="route_details" class="form-label">Route Details</label>
+                            <textarea class="form-control" id="route_details" name="route_details" placeholder="Enter Route Details" required><%= kycs[0].route_details %></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="distribution_areas" class="form-label">Distribution Areas</label>
+                            <textarea class="form-control" id="distribution_areas" name="distribution_areas" placeholder="Enter Distribution Areas" required><%= kycs[0].distribution_areas %></textarea>
+                        </div>
+                        <div class="col-md-12">
+                            <input type="checkbox" id="confirmation_checkbox" name="confirmation_checkbox" <%= kycs[0].confirmation_checkbox='checked' ? "checked" : "" %>> I confirm that all information is correct.
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <button type="submit" class="btn btn-primary vishal">Submit</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p id="error-message" class="error-message"></p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <%- include('Footer.ejs') %>
+    
+    <script>
+        function validateForm() {
+            const password = document.getElementById('driver_password').value;
+            const confirmPassword = document.getElementById('driver_confermation').value;
+            const confirmationCheckbox = document.getElementById('confirmation_checkbox').checked;
+            const errorMessage = document.getElementById('error-message');
+
+            if (password !== confirmPassword) {
+                errorMessage.textContent = "Passwords do not match.";
+                return false;
+            }
+
+            if (!confirmationCheckbox) {
+                errorMessage.textContent = "You must confirm that all information is correct.";
+                return false;
+            }
+
+            errorMessage.textContent = ""; // Clear any previous error messages
+            return true;
+        }
+    </script>
+</body>
+</html>

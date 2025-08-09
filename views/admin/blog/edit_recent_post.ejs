@@ -1,0 +1,49 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Manage <span style="color: #ffac26 ;">Blog About</span>  </h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_recent_post" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    <input type="hidden" name="recent_post_id" value="<%=recent_post_info[0].recent_post_id%>">
+                    <div class="col-md-6">
+                        <label for="">Title</label>
+                        <input type="text" name="recent_post_title" class="form-control"
+                          value="<%=recent_post_info[0].recent_post_title%>" >
+                    </div>
+                    <div class="col-md-6">
+                        <label for="">Discription</label>
+                        <input type="text" name="recent_post_disc" class="form-control"
+                        value="<%=recent_post_info[0].recent_post_disc%>" >
+                    </div>
+                    <div class="col-md-6">
+                        <label for="">URL</label>
+                        <input type="text" name="recent_post_url" class="form-control"
+                        value="<%=recent_post_info[0].recent_post_url%>" >
+                    </div>
+                    <div class="col-md-4 ">
+                        <label for="">Image</label>
+                         <input type="file" name="recent_post_image" class="form-control"
+                          value="<%=recent_post_info[0].recent_post_image%>" >
+                    </div>
+                    <div class="col-md-2 ">
+                       <img src="/uploads/admin/blog/recent_post/<%=recent_post_info[0].recent_post_image%>" alt="" class="w-100 mt-3">
+                    </div>
+
+
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Save</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+
+        <%-include("../footer.ejs")%>

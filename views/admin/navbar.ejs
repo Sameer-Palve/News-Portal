@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A2Z INFOTECH</title>
+    <style type="text/css">
+        .as {
+            aspect-ratio: 3/2;
+        }
+        .form-control {
+            border: 2px solid black !important;
+            border-radius: 10px;
+        }
+        label {
+            margin: 0px;
+            padding: 0px;
+            color: black !important;
+            font-size: 14px;
+        }
+        .stars {
+            color: red;
+            font-size: 15px;
+        }
+    </style>
+    <script src="https://cdn.ckeditor.com/ckeditor5/35.0.1/classic/ckeditor.js"></script>
+        <link rel="stylesheet" type="text/css" href="/admin/ad_assest/css/style.css">
+        <link id="vendorsbundle" rel="stylesheet" media="screen, print" href="/admin/ad_assest/css/vendors.bundle.css">
+        <link id="appbundle" rel="stylesheet" media="screen, print" href="/admin/ad_assest/css/app.bundle.css">
+        <link id="mytheme" rel="stylesheet" media="screen, print" href="#">
+        <link id="myskin" rel="stylesheet" media="screen, print" href="/admin/ad_assest/css/skins/skin-master.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="/admin/ad_assest/img/favicon/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="/admin/ad_assest/img/favicon/favicon-32x32.png">
+        <link rel="stylesheet" media="screen, print" href="/admin/ad_assest/css/notifications/toastr/toastr.css">
+        <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.css" />
+        <link rel="mask-icon" href="/admin/ad_assest/img/favicon/safari-pinned-tab.svg" color="#5bbad5">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <script
+        src="https://kit.fontawesome.com/759d0b2a0d.js"
+        crossorigin="anonymous"
+      ></script>
+</head>
+<body class="mod-bg-1 mod-nav-link">
+    <script>
+        'use strict';
+
+        var classHolder = document.getElementsByTagName("BODY")[0],
+            themeSettings = (localStorage.getItem('themeSettings')) ? JSON.parse(localStorage.getItem('themeSettings')) : {},
+            themeURL = themeSettings.themeURL || '',
+            themeOptions = themeSettings.themeOptions || '';
+
+        if (themeSettings.themeOptions) {
+            classHolder.className = themeSettings.themeOptions;
+            console.log("%c✔ Theme settings loaded", "color: #148f32");
+        } else {
+            console.log("%c✔ Heads up! Theme settings is empty or does not exist, loading default settings...", "color: #ed1c24");
+        }
+
+        if (themeSettings.themeURL && !document.getElementById('mytheme')) {
+            var cssfile = document.createElement('link');
+            cssfile.id = 'mytheme';
+            cssfile.rel = 'stylesheet';
+            cssfile.href = themeURL;
+            document.getElementsByTagName('head')[0].appendChild(cssfile);
+        } else if (themeSettings.themeURL && document.getElementById('mytheme')) {
+            document.getElementById('mytheme').href = themeSettings.themeURL;
+        }
+
+        var saveSettings = function() {
+            themeSettings.themeOptions = String(classHolder.className).split(/[^\w-]+/).filter(function(item) {
+                return /^(nav|header|footer|mod|display)-/i.test(item);
+            }).join(' ');
+
+            if (document.getElementById('mytheme')) {
+                themeSettings.themeURL = document.getElementById('mytheme').getAttribute("href");
+            }
+
+            localStorage.setItem('themeSettings', JSON.stringify(themeSettings));
+        }
+
+        var resetSettings = function() {
+            localStorage.setItem("themeSettings", "");
+        }
+        
+    </script>
+    
+    <!-- BEGIN Page Wrapper -->
+    <div class="page-wrapper">
+        <div class="page-inner">
+            <!-- BEGIN Left Aside -->
+            <aside class="page-sidebar">
+                <div class="page-logo">
+                    <a href="/admin" class="page-logo-link press-scale-down d-flex align-items-center position-relative">
+                        <img src="/admin/ad_assest/img/demo/avatars/a2z-logo.jpg" alt="Loan Manage" aria-roledescription="logo" style="border-radius: 50%;">
+                        <span class="page-logo-text mr-1">News Agency - Admin</span>
+                        <span class="position-absolute text-white opacity-50 small pos-top pos-right mr-2 mt-n2"></span>
+                    </a>
+                </div>
+                <!-- BEGIN PRIMARY NAVIGATION -->
+                <nav id="js-primary-nav" class="primary-nav" role="navigation">
+                    <ul id="js-nav-menu" class="nav-menu">
+                        <li class="">
+                            <a href="/admin/driver_data">
+                                <i class="fal fa-list"></i>
+                                <span class="nav-link-text">Driver Data</span>
+                            </a>
+                        </li>
+                        <li class="">
+                            <a href="/admin/manager_data">
+                                <i class="fal fa-list"></i>
+                                <span class="nav-link-text">Manager Data</span>
+                            </a>
+                        </li>
+                        
+                        <li class="">
+                            <a href="/admin/newsletters_msg">
+                                <i class="fal fa-message"></i>
+                                <span class="nav-link-text">Send Newsletters Message</span>
+                            </a>
+                        </li>
+
+                        
+                        <li class="">
+                            <a href="#">
+                                <i class="fa-solid fa-home"></i>
+                                <span class="nav-link-text">Home Page</span>
+                            </a>
+                            <ul>
+                                <li class="">
+                                    <a href="/admin/manage_home_slider">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Slider</span>
+                                    </a>
+                                   
+                                </li>
+                                
+                                <li class="">
+                                    <a href="/admin/manage_home_sub_slider">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Sub Slider</span>
+                                    </a>
+                                </li>
+                                
+                                <li class="">
+                                    <a href="/admin/manage_home_services">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Our Services</span>
+                                    </a>
+                                </li>
+                                
+                                <li class="">
+                                    <a href="/admin/manage_home_cool_facts">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Cool Facts</span>
+                                    </a>
+                                </li>
+                                
+                                <li class="">
+                                    <a href="/admin/manage_home_driving_innovation">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Driving Innovation</span>
+                                    </a>
+                                </li>
+                                
+                                <li class="">
+                                    <a href="/admin/manage_home_why_choose_us">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Why Choose Us?</span>
+                                    </a>
+                                </li>
+                                
+                                <li class="">
+                                    <a href="/admin/manage_home_client_says">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Client Says</span>
+                                    </a>
+                                </li>
+                            </ul>
+                           
+                        </li>
+                        <li class="">
+                            <a href="#">
+                                <i class="fa-solid fa-phone"></i>
+                                <span class="nav-link-text">Contact Us</span>
+                            </a>
+                            <ul>
+                                <li class="">
+                                    <a href="/admin/manage_slider">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Slider</span>
+                                    </a>
+                                   
+                                </li>
+                                <li class="">
+                                    <a href="/admin/manage_contact_info">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Contact information</span>
+                                    </a>
+                                   
+                                </li>
+                                <li class="">
+                                    <a href="/admin/manage_social_media">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Social Media</span>
+                                    </a>
+                                   
+                                </li>
+                                <li class="">
+                                    <a href="/admin/manage_map">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Company Location</span>
+                                    </a>
+                                   
+                                </li>
+                                <li class="">
+                                    <a href="/admin/manage_inquiry">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Inquiry List</span>
+                                    </a>
+                                   
+                                </li>
+                            </ul>
+                           
+                        </li>
+                         
+                        <li class="">
+                            <a href="#">
+                                <i class="fa-solid fa-gears"></i>
+                                <span class="nav-link-text">Services</span>
+                            </a>
+                            <ul>
+                                <li class="">
+                                    <a href="/admin/manage_our_services_slider">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Slider</span>
+                                    </a>
+                                   
+                                </li>
+                                <li class="">
+                                    <a href="/admin/manage_our_services_card">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Services Card</span>
+                                    </a>
+                                   
+                                </li>
+
+                                <li class="">
+                                    <a href="/admin/manage_our_services_info">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Services Info</span>
+                                    </a>
+                                   
+                                </li>
+                               
+                                <li class="">
+                                    <a href="/admin/manage_type_of_news">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Type Of News</span>
+                                    </a>
+                                   
+                                </li>
+                               
+                            </ul>
+                           
+                        </li>
+                        
+                        <li class="">
+                            <a href="#">
+                                <i class="fa-solid fa-handshake"></i>
+                                <span class="nav-link-text">About Us</span>
+                            </a>
+                            <ul>
+                                <li class="">
+                                    <a href="/admin/manage_about_us_slider">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Slider</span>
+                                    </a>
+                                   
+                                </li>
+                                <li class="">
+                                    <a href="/admin/manage_about_us_info">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">About Us Information</span>
+                                    </a>
+                                   
+                                </li>
+                                
+                                <li class="">
+                                    <a href="/admin/manage_team">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Team</span>
+                                    </a>
+                                   
+                                </li>
+                                
+                            </ul>
+                           
+                        </li>
+                        
+                        <li class="">
+                            <a href="#">
+                                <i class="fa-brands fa-blogger-b"></i>
+                                <span class="nav-link-text">Blog</span>
+                            </a>
+                            <ul>
+                                <li class="">
+                                    <a href="/admin/manage_blog_slider">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Slider</span>
+                                    </a>
+                                   
+                                </li>
+                                <li class="">
+                                    <a href="/admin/manage_blog_post">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Blog Post</span>
+                                    </a>
+                                   
+                                </li>
+                                <li class="">
+                                    <a href="/admin/manage_blog_about">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Blog About</span>
+                                    </a>
+                                   
+                                </li>
+                                <li class="">
+                                    <a href="/admin/manage_recent_post">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">Recent Posts</span>
+                                    </a>
+                                   
+                                </li>
+                                <li class="">
+                                    <a href="/admin/manage_e_news_paper">
+                                        <i class="fal fa-cog"></i>
+                                        <span class="nav-link-text">E-News Paper</span>
+                                    </a>
+                                   
+                                </li>
+                                
+                            </ul>
+                           
+                        </li>
+                        
+                        </li>
+                
+                    </ul>
+                    <div class="filter-message js-filter-message bg-success-600"></div>
+                </nav>
+            </aside>
+            <!-- END Left Aside -->
+            <div class="page-content-wrapper">
+                <!-- BEGIN Page Header -->
+                
+                <!-- Page content goes here -->
+            </main>
+            <!-- this overlay is activated only when mobile menu is triggered -->
+            <div class="page-content-overlay" data-action="toggle" data-class="mobile-nav-on"></div> 
+            <!-- END Page Content -->

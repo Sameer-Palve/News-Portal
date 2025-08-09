@@ -1,0 +1,47 @@
+<%-include("../navbar.ejs")%>
+<%-include("../header.ejs")%>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1> Inquiry List</h1>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-3">
+    <div class="row">
+        <table class="table table-bordered text-center ">
+            <thead>
+                <tr>
+                    <th>Action</th>
+                    <th>S.N.</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% for(var i=0;i<inquiry_list.length;i++) { %>
+                        <tr>
+                            <td style="width: 3%; white-space: nowrap; ">
+                                    
+                                <a href="/admin/delete_inquiry/<%=inquiry_list[i].inquiry_id%>" onclick="return confirm('ARE YOU SURE...?')"> <button class="bg-danger"><i class="fa fa-trash text-white"></i></button></a>
+            
+                            </td>
+                            <td><%=i+1%></td>
+                            <td><%=inquiry_list[i].name%></td>
+                            <td><%=inquiry_list[i].email%></td>
+                            <td><%=inquiry_list[i].phone%></td>
+                            <td><%=inquiry_list[i].message%></td>
+                        </tr>
+               <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+<%-include("../footer.ejs")%>

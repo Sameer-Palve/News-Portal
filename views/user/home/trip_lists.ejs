@@ -1,0 +1,80 @@
+<%- include('../navbar.ejs') %>
+<%- include('./profilenav.ejs') %>
+<table id="DataTables_Table" class="table table-hover table-striped table-bordered dataTable">
+    <thead>
+        <tr>
+            <th>Sr No</th>
+            <th>Action</th>
+            <th>Driver Name</th>
+            <th>Newspaper Name</th>
+            <th>Start Location</th>
+            <th>End Location</th>
+            <th>Date</th>
+            <th>Kilometers</th>
+            <th>Bike Name</th>
+            <th>Bike No</th>
+            <th>News Paper Count</th>
+            <th>Driver Expense</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% for (var i = 0; i < trips.length; i++) { %>
+            <tr>
+                <td><%= i + 1 %></td>
+                <td style="white-space: nowrap;">
+                    <% if (trips[i].status !== 'pending') { %>
+                        <button class="btn btn-outline-primary vishal" onclick="location.pathname='/trip_info/<%= trips[i].newspaper_trip_id %>'">
+                            <i class="fa fa-info"></i>
+                        </button>
+                    <% } else if (trips[i].status !== 'success') { %>
+                        <button class="btn btn-outline-primary vishal" onclick="location.pathname='/edit_trip_info/<%= trips[i].newspaper_trip_id %>'">
+                            <i class="fa fa-edit"></i>
+                        </button>
+                        <button class="btn btn-outline-danger " onclick="location.pathname='/delete_trip_info/<%= trips[i].newspaper_trip_id %>'">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    <% } %>
+                </td>
+                <td><%= trips[i].driver_name %></td>
+                <td><%= trips[i].newspaper_name %></td>
+                <td><%= trips[i].start_location %></td>
+                <td><%= trips[i].end_location %></td>
+                <<td>
+                    <% if (trips[i].date && trips[i].date !== '0000-00-00') { %>
+                        <%= new Date(trips[i].date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %>
+                    <% } else { %>
+                        No date available
+                    <% } %>
+                </td>
+                
+                <td><%= trips[i].kilometers %> KM</td>
+                <td><%= trips[i].bike_name %></td>
+                <td><%= trips[i].bike_no %></td>
+                <td><%= trips[i].newspaper_count %></td>
+                <td><%= trips[i].driving_expense %></td>
+                <td><%= trips[i].status %></td>
+            </tr>
+        <% } %>
+    </tbody>
+</table>
+
+<script>
+    // Ensure jQuery is loaded before attempting to use $
+    jQuery(document).ready(function($) {
+        console.log('Document is ready');
+
+        // Verify DataTables is loaded
+        if (typeof $.fn.DataTable !== 'undefined') {
+            console.log('DataTables is loaded');
+            // Initialize DataTable
+            $('#DataTables_Table').DataTable();
+            console.log('DataTable initialized');
+        } else {
+            console.error('DataTables is not loaded');
+        }
+    });
+</script>
+
+<%- include('./profilefot.ejs') %>  
+<%- include('../footer.ejs') %>

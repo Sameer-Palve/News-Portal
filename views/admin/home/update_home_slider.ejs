@@ -1,0 +1,42 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Update Home Slider</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_home_slider" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="">Slider Heading</label>
+                        <input type="hidden" name="home_slider_id" id="" value="<%=sliders[0].home_slider_id%>">
+                        <input type="text" name="slider_heading" class="form-control"
+                            value="<%=sliders[0].slider_heading%>">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="">Home Image</label>
+                        <input type="file" name="slider_image" class="form-control"
+                             required>
+                    </div>
+                    <div class="col-md-12">
+                        <label for="">Slider Description</label>
+                        <textarea type="text" name="slider_description" class="form-control"
+                            value=""><%=sliders[0].slider_description%></textarea>
+                    </div>
+                    <div class="col-md-12 text-center mb-5">
+                        <button class="btn bg-primary">Update Home Slider</button>
+                    </div>
+                    <div class="col-md-12 text-center">
+                        <img src="/uploads/<%=sliders[0].slider_image%>" style="height: 150px;width: 250px;" alt="">
+                    </div>
+
+                </div>
+            </div>
+        </form>
+
+        <%-include("../footer.ejs")%>

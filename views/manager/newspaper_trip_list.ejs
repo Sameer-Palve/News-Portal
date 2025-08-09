@@ -1,0 +1,88 @@
+<%-include("./navbar.ejs")%>
+    <%-include("./header.ejs")%>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h1 class="heading">Newspaper Trips Lists</h1>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-hover table-striped table-bordered">
+                        <tr>
+                            <th>Sr No</th>
+                            <th>Action</th>
+                            <th>Main Driver Name</th>
+                            <th>Newspaper Name</th>
+                            <th>Start Location</th>
+                            <th>End Location</th>
+                            <th>Date</th>
+                            <th>Kilometers</th>
+                            <th>Driver Name</th>
+                            <th>Bike Name</th>
+                            <th>Bike No</th>
+                            <th>News Paper Count</th>
+                            <th>Driver Expense</th>
+                            <th>Status</th>
+                        </tr>
+                        <%for(var i=0;i<lists.length;i++){%>
+                            <tr>
+                                <td>
+                                    <%=i+1%>
+                                </td>
+                                <td>
+                                    <%if(lists[i].status=='pending'){%>
+                                    <a href="/manager/approve_newspaper_trip/<%=lists[i].newspaper_trip_id%>">
+                                         <button class="btn btn-outline-primary vishal p-1 pl-2 pr-2 m-0" onclick=" confirm('are you sure?')">Approve</button>
+                                     </a>
+                                    <%}else{%>
+                                        <div class="text-center">
+                                            <i class="fa-regular fa-circle-check text-success"></i>
+                                        </div>
+                                        <%}%>
+                                </td>
+                                <td>
+                                    <%=lists[i].main_driver_name%>
+                                </td>
+                                
+                                <td>
+                                    <%=lists[i].newspaper_name%>
+                                </td>
+                                <td>
+                                    <%=lists[i].start_location%>
+                                </td>
+                                <td>
+                                    <%=lists[i].end_location%>
+                                </td>
+                                <td><%=lists[i].date?'lists[i].date.toISOString().slice(0,10).split('-').reverse().join('-')':''%></td>
+                                <td>
+                                    <%=lists[i].kilometers%> KM
+                                </td>
+                                <td>
+                                    <%=lists[i].driver_name%>
+                                </td>
+                                <td>
+                                    <%=lists[i].bike_name%>
+                                </td>
+                                <td>
+                                    <%=lists[i].bike_no%>
+                                </td>
+                                <td>
+                                    <%=lists[i].newspaper_count%>
+                                </td>
+                                <td>
+                                    <%=lists[i].driving_expense%>
+                                </td>
+                                <td>
+                                    <%=lists[i].status%>
+                                </td>
+                            </tr>
+                            <%}%>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <%-include("./footer.ejs")%>

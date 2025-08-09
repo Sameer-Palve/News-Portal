@@ -1,0 +1,73 @@
+<%-include("../navbar.ejs")%>
+<%-include("../header.ejs")%>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Manage Social Media Links</h1>
+        </div>
+    </div>
+</div>
+
+<form action="/admin/save_social_media" method="post" enctype="multipart/form-data">
+    <div class="container ">
+        <div class="row">
+            <div class="col-md-6">
+                <label for="">Icon</label>
+                <input type="text" name="icon" class="form-control" >
+            </div>
+            <div class="col-md-6">
+                <label for="">URL</label>
+                <input type="url" name="url" class="form-control" >
+            </div>
+
+            <div class="col-md-12 text-center mb-5  ">
+                <button class="btn ">Save</button>
+             </div>
+        </div>
+    </div>
+</form>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1> Social Media List</h1>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-3">
+    <div class="row">
+        <table class="table table-bordered text-center ">
+            <thead>
+                <tr>
+                    <th>Action</th>
+                    <th>S.N.</th>
+                    <th>Icon</th>
+                    <th>Icon Name</th>
+                    <th>URL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% for(var i=0;i<social_media_list.length;i++) { %>
+                        <tr>
+                            <td style="width: 3%; white-space: nowrap;">
+                                    
+                                <a href="/admin/edit_social_media/<%=social_media_list[i].social_media_id%>"><button class="bg-info"><i class="fa fa-edit text-white"></i></button></a>
+                                <a href="/admin/delete_social_media/<%=social_media_list[i].social_media_id%>" onclick="return confirm('ARE YOU SURE...?')"> <button class="bg-danger"><i class="fa fa-trash text-white"></i></button></a>
+            
+                            </td>
+                            <td><%=i+1%></td>
+                            <td><button class="bg-success-600 "><i class="<%=social_media_list[i].icon%>"></i></button></td>
+                            <td><%=social_media_list[i].icon%></td>
+                            <td><%=social_media_list[i].url%></td>
+                        </tr>
+               <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+<%-include("../footer.ejs")%>

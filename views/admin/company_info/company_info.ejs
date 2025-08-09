@@ -1,0 +1,60 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Manage Company information</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_company_info" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    
+                    <div class="col-md-6">
+                        <label for="">Company Name</label>
+                        <input type="text" name="company_name" class="form-control" value="<%=company_info_list[0].company_name%>">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="">Company Logo</label>
+                        <input type="file" name="company_logo" class="form-control" value="<%=company_info_list[0].company_logo%>" required>
+                    </div>
+                    <div class="col-md-2">
+                       <img src="/uploads/admin/company_logo/<%=company_info_list[0].company_logo%>" alt=""  class="w-75 mt-4 ">
+                    </div>
+                    <div class="col-md-12">
+                        <label for="">Company Details</label>
+                        <input type="text" name="company_details" class="form-control" value="<%=company_info_list[0].company_details%>">
+                    </div>
+
+
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Update</button>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </form>
+        
+        <div class="container mb-5">
+            <div class="row ">
+                <div class="col-md-12">
+                <div class="col-md-4">
+                    <a href="/admin/manage_contact_info"><button class="btn">Contact Information</button></a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/admin/manage_social_media"><button class="btn">Social Media</button></a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/admin/manage_map"><button class="btn">Company Location</button></a>
+                </div>
+                
+            </div>
+        </div>
+        </div>
+
+        <%-include("../footer.ejs")%>

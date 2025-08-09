@@ -1,0 +1,43 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Edit <span style="color: #ffac26 ;">E-News</span> Paper </h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_e_news_paper" method="post" enctype="multipart/form-data">
+            <div class="container ">
+                <div class="row">
+                    <input type="hidden" name="e_news_paper_id" id="" value="<%=e_news_paper_info[0].e_news_paper_id%>">
+                    <div class="col-md-6">
+                        <label for="">Title</label>
+                        <input type="text" name="e_news_paper_title" class="form-control"
+                         value="<%=e_news_paper_info[0].e_news_paper_title%>"> 
+                    </div>
+                    <div class="col-md-4 ">
+                        <label for="">Image</label>
+                        <input type="file" name="e_news_paper_image" class="form-control"
+                         value="<%=e_news_paper_info[0].e_news_paper_image%>"> 
+                    </div>
+                    <div class="col-md-2">
+                      <img src="/uploads/admin/blog/e_news_paper/<%=e_news_paper_info[0].e_news_paper_image%>" alt="" class="w-50" >
+                    </div>
+
+                    <div class="col-md-12">
+                        <label for="">URL</label>
+                        <input type="text" name="e_news_paper_url" class="form-control"
+                         value="<%=e_news_paper_info[0].e_news_paper_url%>"> 
+                    </div>
+
+
+                    <div class="col-md-12 text-center mb-5  ">
+                        <button class="btn ">Update</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <%-include("../footer.ejs")%>

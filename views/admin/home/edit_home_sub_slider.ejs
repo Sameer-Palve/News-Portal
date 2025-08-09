@@ -1,0 +1,35 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Update Home Sub Slider</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_home_sub_slider" method="post">
+            <div class="container ">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="">Slider Heading</label>
+                        <input type="hidden" name="	home_sub_slider_id" class="form-control" value="<%=slides[0].home_sub_slider_id%>">
+                        <input type="text" name="slider_heading" class="form-control" value="<%=slides[0].slider_heading%>">
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <label for="">Slider Sub Heading</label>
+                        <input type="text" name="slider_sub_heading" class="form-control" value="<%=slides[0].slider_sub_heading%>">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="">Sub Slider Icon Class Name</label>
+                        <input type="text" name="class_name" class="form-control" value="<%=slides[0].class_name%>">
+                    </div>
+                    <div class="col-md-12 text-center mb-5">
+                        <button class="btn bg-primary">Update Home Sub Slider</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <%-include("../footer.ejs")%>

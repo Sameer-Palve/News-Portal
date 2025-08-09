@@ -1,0 +1,97 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 heading">
+                    <h1>Update Home Our Services First Section</h1>
+                </div>
+            </div>
+        </div>
+
+        <form action="/admin/update_home_our_services1" method="post">
+            <div class="container ">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="">Without Color Name</label>
+                        <input type="text" name="our_services_heading1" class="form-control" value="<%=service_one[0].our_services_heading1%>">
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <label for="">With Color Name</label>
+                        <input type="text" name="our_services_heading2" class="form-control" value="<%=service_one[0].our_services_heading2%>">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="">Sub Slider Icon Class Name</label>
+                        <textarea type="text" name="our_services_description" rows="1" class="form-control"><%=service_one[0].our_services_description%></textarea>
+                    </div>
+                    <div class="col-md-12 text-center mb-5">
+                        <button class="btn bg-primary">Update</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+<br><br>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Manage Home Our Services</h1>
+        </div>
+    </div>
+</div>
+
+<form action="/admin/manage_home_our_services" method="post">
+    <div class="container ">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="">Our Sevices Heading</label>
+                <input type="text" name="our_services_heading" class="form-control">
+            </div>
+            
+            <div class="col-md-4">
+                <label for="">Our Sevices Sub Heading</label>
+                <input type="text" name="our_services_sub_heading" class="form-control">
+            </div>
+            <div class="col-md-4">
+                <label for="">Our Sevices Icon Class</label>
+                <input type="text" name="our_services_icon_class" class="form-control">
+            </div>
+            <div class="col-md-12 text-center mb-5">
+                <button class="btn bg-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</form>
+<br><br>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <table class="table table-bordered table-hover table-stripred">
+                <tr>
+                    <th>Action</th>
+                    <th>Slider Heading</th>
+                    <th>Slider Sub Heading</th>
+                    <th>Sub Slider Icon Class Name</th>
+                </tr>
+                <% for(var i=0;i<our_services.length;i++){%>
+                <tr>
+                    <td>
+                        <a href="/admin/edit_home_our_service/<%=our_services[i].home_our_service_id%>">
+                            <button class="btn btn-primary btn-sm  m-0 bg-primary"><i class="fa fa-edit"></i></button>
+                        </a>
+                        <a href="/admin/delete_home_our_service/<%=our_services[i].home_our_service_id%>">
+                            <button class="btn btn-primary btn-sm  m-0 bg-danger" onclick="return confirm('Are You Sure?')"><i class="fa fa-trash"></i></button>
+                        </a>
+                    </td>
+                    <td><%=our_services[i].our_services_heading%></td>
+                    <td><%=our_services[i].our_services_sub_heading%></td>
+                    <td><%=our_services[i].our_services_icon_class%></td>
+                </tr>
+                <%}%>
+            </table>
+        </div>
+    </div>
+</div>
+
+        <%-include("../footer.ejs")%>

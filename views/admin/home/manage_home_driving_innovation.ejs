@@ -1,0 +1,58 @@
+<%-include("../navbar.ejs")%>
+    <%-include("../header.ejs")%>
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 heading">
+            <h1>Update Home Driving Innovation</h1>
+        </div>
+    </div>
+</div>
+
+
+<form action="/admin/update_home_driving_innovation" method="post" enctype="multipart/form-data">
+    <div class="container ">
+        <div class="row">
+            <div class="col-md-6">
+                <label for="">Without Color Name</label>
+                <input type="text" name="driving_innovation_heading1" class="form-control" value="<%=drivings[0].driving_innovation_heading1%>">
+            </div>
+            
+            <div class="col-md-6">
+                <label for="">With Color Name</label>
+                <input type="text" name="driving_innovation_heading2" class="form-control"  value="<%=drivings[0].driving_innovation_heading2%>">
+            </div>
+            
+            <div class="col-md-4">
+                <label for="">Driving Innovation Heading </label>
+                <input type="text" name="driving_innovation_heading" class="form-control"  value="<%=drivings[0].driving_innovation_heading%>">
+            </div>
+            
+            
+            <div class="col-md-4">
+                <label for="">Driving Innovation Image Heading </label>
+                <input type="text" name="driving_innovation_image_heading" class="form-control"  value="<%=drivings[0].driving_innovation_image_heading%>">
+            </div>
+            
+
+            <div class="col-md-4">
+                <label for="">Driving Innovation Image</label>
+                <input type="file" name="driving_innovation_image" class="form-control" >
+            </div>
+            
+            <div class="col-md-12">
+                <label for="">Driving Innovation Description</label>
+                <textarea type="text" name="driving_innovation_description" rows="1" class="form-control"> <%=drivings[0].driving_innovation_description%></textarea>
+            </div>
+            <div class="col-md-12 text-center mb-5">
+                <button class="btn bg-primary">Update</button>
+            </div>
+            <div class="col-md-12 text-center">
+                <img src="/uploads/<%=drivings[0].driving_innovation_image%>" width="300" alt="">
+            </div>
+        </div>
+    </div>
+</form>
+<br><br>
+
+
+<%-include("../footer.ejs")%>
